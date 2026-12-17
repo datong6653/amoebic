@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enteric Infectious Disease Epidemiological Investigation Form</title>
+<style>
+  :root {
+    --bg-cream: #FFFDF7;
+    --card-white: #FFFFFF;
+    --mint-soft: #E8F5EE;
+    --mint-accent: #4A8B6F;
+    --sky-soft: #EBF4FA;
+    --sky-accent: #3B7A9E;
+    --apricot-soft: #FFF1E6;
+    --apricot-accent: #C97A42;
+    --rose-soft: #FCEEF2;
+    --rose-accent: #B85D78;
+    --text-main: #2B343B;
+    --text-muted: #5C6B73;
+    --border-soft: #D6E2E8;
+    --border-strong: #9EB3BE;
+    --font-scale: 1;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", "PingFang TC", sans-serif;
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.6;
+    color: var(--text-main);
+    background-color: var(--bg-cream);
+  }
+
+  /* Sticky Top Bar */
+  .top-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 253, 247, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 2px 10px rgba(43, 52, 59, 0.06);
+    padding: 10px 16px;
+  }
+
+  .toolbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    font-size: 1.05em;
+    color: var(--sky-accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--card-white);
+    color: var(--text-main);
+    padding: 8px 14px;
+    min-height: 40px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(43, 52, 59, 0.1);
+  }
+
+  .btn-submit {
+    background: var(--mint-accent);
+    border-color: var(--mint-accent);
+    color: #FFFFFF;
+  }
+
+  .btn-submit:hover {
+    background: #3C755C;
+  }
+
+  .btn-draft {
+    background: var(--sky-soft);
+    border-color: var(--sky-accent);
+    color: var(--sky-accent);
+  }
+
+  .btn-print {
+    background: var(--apricot-soft);
+    border-color: var(--apricot-accent);
+    color: #8F4E20;
+  }
+
+  .btn-clear {
+    background: var(--rose-soft);
+    border-color: var(--rose-accent);
+    color: #8E3D56;
+  }
+
+  .status-banner {
+    max-width: 1120px;
+    margin: 8px auto 0;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .status-banner.show {
+    display: flex;
+  }
+
+  .status-info {
+    background: var(--sky-soft);
+    color: #24526E;
+    border: 1px solid #B5D5E8;
+  }
+
+  .status-success {
+    background: var(--mint-soft);
+    color: #255741;
+    border: 1px solid #A8D5BE;
+  }
+
+  .status-warn {
+    background: var(--apricot-soft);
+    color: #7D4319;
+    border: 1px solid #EBC5A7;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px;
+    margin: 20px auto 60px;
+    padding: 0 16px;
+  }
+
+  .form-header-card {
+    background: linear-gradient(135deg, var(--sky-soft) 0%, var(--mint-soft) 100%);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(43, 52, 59, 0.05);
+  }
+
+  .form-header-card h1 {
+    margin: 0 0 6px;
+    font-size: 1.55em;
+    color: #1D3E52;
+  }
+
+  .form-header-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95em;
+  }
+
+  /* Quick Jump Nav */
+  .quick-nav {
+    background: var(--card-white);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .quick-nav-label {
+    font-weight: 700;
+    font-size: 0.88em;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+
+  .nav-pill {
+    text-decoration: none;
+    background: var(--bg-cream);
+    color: var(--text-main);
+    border: 1px solid var(--border-soft);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+
+  .nav-pill:hover {
+    background: var(--sky-soft);
+    border-color: var(--sky-accent);
+    color: var(--sky-accent);
+  }
+
+  /* Sections */
+  .section-card {
+    background: var(--card-white);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(43, 52, 59, 0.04);
+  }
+
+  .section-title {
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--sky-soft);
+    font-size: 1.22em;
+    color: #1F4961;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .subsection-title {
+    margin: 18px 0 10px;
+    font-size: 1.05em;
+    color: var(--mint-accent);
+    font-weight: 700;
+  }
+
+  .field-row {
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+
+  .field-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .field-label {
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  /* Inputs */
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  input[type="tel"],
+  textarea,
+  select {
+    font-family: inherit;
+    font-size: 0.95em;
+    color: var(--text-main);
+    background: #FAFBFD;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 7px 10px;
+    min-height: 36px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  input[type="date"]:focus,
+  input[type="tel"]:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    background: #FFFFFF;
+    border-color: var(--sky-accent);
+    box-shadow: 0 0 0 3px rgba(59, 122, 158, 0.15);
+  }
+
+  .w-xs { width: 76px; }
+  .w-sm { width: 120px; }
+  .w-md { width: 200px; }
+  .w-lg { width: 320px; max-width: 100%; }
+  .w-full { width: 100%; }
+
+  textarea.form-textarea {
+    width: 100%;
+    min-height: 84px;
+    resize: vertical;
+  }
+
+  /* Accessible Checkboxes & Radios */
+  .choice-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    min-height: 36px;
+    user-select: none;
+  }
+
+  .choice-label:hover {
+    background: var(--bg-cream);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    accent-color: var(--sky-accent);
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .indent-box {
+    margin-left: 20px;
+    padding-left: 14px;
+    border-left: 3px solid var(--mint-soft);
+    margin-top: 6px;
+    margin-bottom: 10px;
+  }
+
+  .chronic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 8px 14px;
+    margin-top: 8px;
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    margin: 12px 0 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    background: var(--card-white);
+  }
+
+  th {
+    background: var(--sky-soft);
+    color: #1B4259;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 10px;
+    border: 1px solid var(--border-soft);
+    font-size: 0.9em;
+  }
+
+  th.center, td.center {
+    text-align: center;
+  }
+
+  td {
+    padding: 8px 10px;
+    border: 1px solid var(--border-soft);
+    vertical-align: top;
+    font-size: 0.92em;
+  }
+
+  tr:nth-child(even) td {
+    background: #FCFDFE;
+  }
+
+  .td-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .td-choices .choice-label {
+    min-height: 30px;
+    padding: 2px 4px;
+    font-size: 0.9em;
+  }
+
+  .table-footer-actions {
+    margin-top: -8px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 35, 42, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 16px;
+  }
+
+  .modal-backdrop.show {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--card-white);
+    border-radius: 16px;
+    max-width: 460px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-soft);
+  }
+
+  .modal-card h3 {
+    margin: 0 0 10px;
+    color: #1F4961;
+  }
+
+  .modal-card p {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 0.95em;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  /* Mobile Tweaks */
+  @media (max-width: 768px) {
+    .section-card {
+      padding: 16px 14px;
+    }
+    .form-header-card {
+      padding: 18px 16px;
+    }
+    .btn {
+      padding: 8px 11px;
+      font-size: 0.85em;
+    }
+    input[type="checkbox"],
+    input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+    }
+  }
+
+  /* Print Styles */
+  @media print {
+    .top-toolbar,
+    .quick-nav,
+    .table-footer-actions,
+    .modal-backdrop,
+    .status-banner {
+      display: none !important;
+    }
+
+    body {
+      background: #FFFFFF;
+      color: #000000;
+      font-size: 11pt;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .form-header-card,
+    .section-card {
+      box-shadow: none;
+      border: 1px solid #999999;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+    }
+
+    .section-card {
+      break-inside: auto;
+    }
+
+    .field-row,
+    .field-group,
+    tr {
+      break-inside: avoid;
+    }
+
+    .table-wrap {
+      overflow: visible;
+      border: none;
+    }
+
+    table {
+      min-width: 0;
+      width: 100%;
+      font-size: 9.5pt;
+    }
+
+    th, td {
+      padding: 5px 6px;
+      border: 1px solid #666666;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="tel"],
+    textarea,
+    select {
+      border: none;
+      border-bottom: 1px solid #555555;
+      border-radius: 0;
+      background: transparent;
+      padding: 2px 4px;
+      min-height: auto;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-toolbar" role="region" aria-label="Form Actions">
+  <div class="toolbar-inner">
+    <div class="toolbar-title">
+      <span>🩺</span>
+      <span>Enteric Disease Investigation Form</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-submit" id="btnSubmitForm">📤 Submit to Cloud</button>
+      <button type="button" class="btn btn-draft" id="btnSaveDraft">💾 Save Draft</button>
+      <button type="button" class="btn" id="btnLoadDraft">📂 Load Draft</button>
+      <button type="button" class="btn" id="btnFontToggle" title="Toggle Font Size">🔤 Font: Normal</button>
+      <button type="button" class="btn btn-print" id="btnPrintPdf">🖨️ Print / Save PDF</button>
+      <button type="button" class="btn btn-clear" id="btnClearForm">🗑️ Clear Form</button>
+    </div>
+  </div>
+  <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+    <span id="statusMessage"></span>
+    <button type="button" class="btn" id="btnDismissStatus" style="min-height:28px;padding:2px 8px;font-size:0.8em;">✕</button>
+  </div>
+</div>
+
+<main class="container">
+  <div class="form-header-card">
+    <h1>Enteric Infectious Disease Epidemiological Investigation Form</h1>
+    <p>Online Epidemiological Investigation Form — All sections, checkboxes, and tables preserved from the official template. Drafts auto-save locally in this browser and clear automatically upon successful cloud submission.</p>
+  </div>
+
+  <nav class="quick-nav" aria-label="Section Quick Jump">
+    <span class="quick-nav-label">Jump to:</span>
+    <a class="nav-pill" href="#sec-basic">1. Basic Info</a>
+    <a class="nav-pill" href="#sec-symptoms">2. Symptoms</a>
+    <a class="nav-pill" href="#sec-vaccine">3. HAV Vaccine</a>
+    <a class="nav-pill" href="#sec-water">4. Drinking Water</a>
+    <a class="nav-pill" href="#sec-diet">5. Dietary History</a>
+    <a class="nav-pill" href="#sec-chronic">6. Chronic Diseases</a>
+    <a class="nav-pill" href="#sec-caregiving">7. Caregiving</a>
+    <a class="nav-pill" href="#sec-environment">8. Living Environment</a>
+    <a class="nav-pill" href="#sec-hygiene">9. Hygiene</a>
+    <a class="nav-pill" href="#sec-risk">10. High-Risk Behaviors</a>
+    <a class="nav-pill" href="#sec-medical">11. Medical Records</a>
+    <a class="nav-pill" href="#sec-travel-inc">12. Travel (Incubation)</a>
+    <a class="nav-pill" href="#sec-travel-inf">13. Travel (Communicable)</a>
+    <a class="nav-pill" href="#sec-cluster">14. Cluster History</a>
+    <a class="nav-pill" href="#sec-disinfection">15. Disinfection</a>
+  </nav>
+
+  <form id="investigationForm" autocomplete="off">
+
+    <!-- 1. BASIC INFORMATION -->
+    <section id="sec-basic" class="section-card">
+      <h2 class="section-title">📋 Basic Information</h2>
+
+      <div class="field-row">
+        <span class="field-label">Investigation Date:</span>
+        <input type="text" class="w-xs" data-field="inv_year" placeholder="YYYY"> (Year) /
+        <input type="text" class="w-xs" data-field="inv_month" placeholder="MM"> (Month) /
+        <input type="text" class="w-xs" data-field="inv_day" placeholder="DD"> (Day)
+        <span class="field-label" style="margin-left:12px;">Case No.:</span>
+        <input type="text" class="w-md" data-field="case_no">
+        <span class="field-label" style="margin-left:12px;">Notified Disease:</span>
+        <input type="text" class="w-md" data-field="notified_disease">
+      </div>
+
+      <h3 class="subsection-title">Patient Demographics</h3>
+
+      <div class="field-row">
+        <span class="field-label">Sex:</span>
+        <label class="choice-label"><input type="radio" name="sex" value="Male" data-field="sex"> Male</label>
+        <label class="choice-label"><input type="radio" name="sex" value="Female" data-field="sex"> Female</label>
+
+        <span class="field-label" style="margin-left:16px;">Marital Status:</span>
+        <label class="choice-label"><input type="radio" name="marital_status" value="Married" data-field="marital_status"> Married</label>
+        <label class="choice-label"><input type="radio" name="marital_status" value="Single" data-field="marital_status"> Single</label>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">Nationality:</span>
+        <label class="choice-label"><input type="radio" name="nationality" value="Local" data-field="nationality"> Local</label>
+        <label class="choice-label"><input type="radio" name="nationality" value="Foreign" data-field="nationality"> Foreign, Country/Origin:</label>
+        <input type="text" class="w-md" data-field="nationality_country">
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">Residential Address:</span>
+        <input type="text" class="w-lg" style="flex:1;min-width:240px;" data-field="residential_address">
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">Identity / Status:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+          <label class="choice-label"><input type="checkbox" data-field="id_general_public"> General public</label>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="id_student"> Student, School:</label>
+            <input type="text" class="w-md" data-field="student_school">;
+            <span>Grade/Class: Grade</span> <input type="text" class="w-xs" data-field="student_grade"> <span>Class</span> <input type="text" class="w-xs" data-field="student_class">;
+            <span>Seat No.:</span> <input type="text" class="w-xs" data-field="student_seat">;
+            <span>Total students in class:</span> <input type="text" class="w-xs" data-field="student_total">.
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="id_infant"> Infant, Childcare location:</label>
+            <input type="text" class="w-md" data-field="infant_location">,
+            <span>Address:</span> <input type="text" class="w-md" data-field="infant_address">;
+            <span>Number of children enrolled:</span> <input type="text" class="w-xs" data-field="infant_count">
+          </div>
+          <label class="choice-label"><input type="checkbox" data-field="id_foreign_worker"> Foreign worker</label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">Classroom area (approx.):</span>
+        <input type="text" class="w-sm" data-field="classroom_area"> ping (坪)
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">Are the toilets at the childcare center (school) usable?</span>
+        <label class="choice-label"><input type="radio" name="toilet_usable" value="No" data-field="toilet_usable"> No</label>
+        <label class="choice-label"><input type="radio" name="toilet_usable" value="Yes" data-field="toilet_usable"> Yes</label>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">Are handwashing facilities available?</span>
+        <label class="choice-label"><input type="radio" name="handwash_facility" value="No" data-field="handwash_facility"> No</label>
+        <label class="choice-label"><input type="radio" name="handwash_facility" value="Yes" data-field="handwash_facility"> Yes</label>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">Is the patient a resident or staff member of a populous institution?</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="populous_inst" value="Yes" data-field="populous_inst"> Yes, Institution type:</label>
+            <input type="text" class="w-sm" data-field="inst_type">,
+            <span>Institution name:</span> <input type="text" class="w-md" data-field="inst_name">
+          </div>
+          <label class="choice-label"><input type="radio" name="populous_inst" value="No" data-field="populous_inst"> No</label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">Occupation:</span>
+        <input type="text" class="w-md" data-field="occupation">;
+        <span class="field-label">Employer/Affiliation:</span>
+        <input type="text" class="w-md" data-field="employer">
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">Work Address:</span>
+        <input type="text" class="w-lg" style="flex:1;min-width:240px;" data-field="work_address">
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">Primary Caregiver:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="cg_grandparents"> Grandparents</label>
+            <label class="choice-label"><input type="checkbox" data-field="cg_parents"> Parents</label>
+            <label class="choice-label"><input type="checkbox" data-field="cg_self"> Self</label>
+            <label class="choice-label"><input type="checkbox" data-field="cg_relative"> Relative, specify:</label>
+            <input type="text" class="w-sm" data-field="cg_relative_spec">
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="cg_foreign"> Foreign domestic worker, Nationality:</label>
+            <input type="text" class="w-sm" data-field="cg_foreign_nat">,
+            <span>Latest entry date:</span>
+            <input type="text" class="w-xs" data-field="cg_entry_y"> (Y) /
+            <input type="text" class="w-xs" data-field="cg_entry_m"> (M) /
+            <input type="text" class="w-xs" data-field="cg_entry_d"> (D)
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="cg_other"> Other, specify:</label>
+            <input type="text" class="w-sm" data-field="cg_other_spec">
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">If female, currently pregnant?</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="pregnant" value="Yes" data-field="pregnant"> Yes, Gestational age:</label>
+            <input type="text" class="w-xs" data-field="preg_weeks"> weeks,
+            <span>Expected due date (EDD):</span>
+            <input type="text" class="w-xs" data-field="edd_y"> (Y) /
+            <input type="text" class="w-xs" data-field="edd_m"> (M) /
+            <input type="text" class="w-xs" data-field="edd_d"> (D),
+            <span>Prenatal care hospital:</span>
+            <input type="text" class="w-md" data-field="prenatal_hospital">
+          </div>
+          <label class="choice-label"><input type="radio" name="pregnant" value="No" data-field="pregnant"> No</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HISTORY OF PRESENT ILLNESS -->
+    <section id="sec-symptoms" class="section-card">
+      <h2 class="section-title">🤒 History of Present Illness (Symptom History)</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">Symptom</th>
+              <th class="center" style="width:7%;">Yes</th>
+              <th class="center" style="width:7%;">No</th>
+              <th class="center" style="width:9%;">Unknown</th>
+              <th style="width:15%;">Onset Date</th>
+              <th style="width:44%;">Additional Details / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fever</strong></td>
+              <td class="center"><input type="radio" name="sym_fever" value="Yes" data-field="sym_fever"></td>
+              <td class="center"><input type="radio" name="sym_fever" value="No" data-field="sym_fever"></td>
+              <td class="center"><input type="radio" name="sym_fever" value="Unknown" data-field="sym_fever"></td>
+              <td><input type="text" class="w-sm" data-field="sym_fever_date" placeholder="YYYY-MM-DD"></td>
+              <td>Max temp: <input type="text" class="w-sm" data-field="sym_fever_max_temp"> ℃</td>
+            </tr>
+            <tr>
+              <td><strong>Lung abscess</strong></td>
+              <td class="center"><input type="radio" name="sym_lung_abscess" value="Yes" data-field="sym_lung_abscess"></td>
+              <td class="center"><input type="radio" name="sym_lung_abscess" value="No" data-field="sym_lung_abscess"></td>
+              <td class="center"><input type="radio" name="sym_lung_abscess" value="Unknown" data-field="sym_lung_abscess"></td>
+              <td><input type="text" class="w-sm" data-field="sym_lung_abscess_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_lung_abscess_note"></td>
+            </tr>
+            <tr>
+              <td><strong>Cough</strong></td>
+              <td class="center"><input type="radio" name="sym_cough" value="Yes" data-field="sym_cough"></td>
+              <td class="center"><input type="radio" name="sym_cough" value="No" data-field="sym_cough"></td>
+              <td class="center"><input type="radio" name="sym_cough" value="Unknown" data-field="sym_cough"></td>
+              <td><input type="text" class="w-sm" data-field="sym_cough_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_cough_note"></td>
+            </tr>
+            <tr>
+              <td><strong>Headache</strong></td>
+              <td class="center"><input type="radio" name="sym_headache" value="Yes" data-field="sym_headache"></td>
+              <td class="center"><input type="radio" name="sym_headache" value="No" data-field="sym_headache"></td>
+              <td class="center"><input type="radio" name="sym_headache" value="Unknown" data-field="sym_headache"></td>
+              <td><input type="text" class="w-sm" data-field="sym_headache_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_headache_note"></td>
+            </tr>
+            <tr>
+              <td><strong>Abdominal pain</strong></td>
+              <td class="center"><input type="radio" name="sym_abd_pain" value="Yes" data-field="sym_abd_pain"></td>
+              <td class="center"><input type="radio" name="sym_abd_pain" value="No" data-field="sym_abd_pain"></td>
+              <td class="center"><input type="radio" name="sym_abd_pain" value="Unknown" data-field="sym_abd_pain"></td>
+              <td><input type="text" class="w-sm" data-field="sym_abd_pain_date" placeholder="YYYY-MM-DD"></td>
+              <td>
+                <div style="margin-bottom:6px;">
+                  <strong>Location:</strong>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_loc_epi"> Epigastric (upper)</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_loc_lower"> Lower</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_loc_left"> Left</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_loc_right"> Right</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_loc_gen"> Generalized (entire abdomen)</label>
+                </div>
+                <div>
+                  <strong>Type:</strong>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_type_cramps"> Abdominal cramps</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_type_colic"> Abdominal colic</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_type_tend"> Abdominal tenderness</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_type_reflex"> Reflex pain</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Constipation</strong></td>
+              <td class="center"><input type="radio" name="sym_constipation" value="Yes" data-field="sym_constipation"></td>
+              <td class="center"><input type="radio" name="sym_constipation" value="No" data-field="sym_constipation"></td>
+              <td class="center"><input type="radio" name="sym_constipation" value="Unknown" data-field="sym_constipation"></td>
+              <td><input type="text" class="w-sm" data-field="sym_constipation_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_constipation_note"></td>
+            </tr>
+            <tr>
+              <td><strong>Tenesmus</strong> (urge to defecate without passing stool)</td>
+              <td class="center"><input type="radio" name="sym_tenesmus" value="Yes" data-field="sym_tenesmus"></td>
+              <td class="center"><input type="radio" name="sym_tenesmus" value="No" data-field="sym_tenesmus"></td>
+              <td class="center"><input type="radio" name="sym_tenesmus" value="Unknown" data-field="sym_tenesmus"></td>
+              <td><input type="text" class="w-sm" data-field="sym_tenesmus_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_tenesmus_note"></td>
+            </tr>
+            <tr>
+              <td><strong>Diarrhea</strong></td>
+              <td class="center"><input type="radio" name="sym_diarrhea" value="Yes" data-field="sym_diarrhea"></td>
+              <td class="center"><input type="radio" name="sym_diarrhea" value="No" data-field="sym_diarrhea"></td>
+              <td class="center"><input type="radio" name="sym_diarrhea" value="Unknown" data-field="sym_diarrhea"></td>
+              <td><input type="text" class="w-sm" data-field="sym_diarrhea_date" placeholder="YYYY-MM-DD"></td>
+              <td>
+                <div style="margin-bottom:4px;">Frequency: <input type="text" class="w-xs" data-field="diarrhea_freq"> times/day (&gt;2 times/day)</div>
+                <div>
+                  *Used stool softeners within the past 48 hours?
+                  <label class="choice-label"><input type="radio" name="stool_softener_48h" value="No" data-field="stool_softener_48h"> No</label>
+                  <label class="choice-label"><input type="radio" name="stool_softener_48h" value="Yes" data-field="stool_softener_48h"> Yes</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Watery stool</strong></td>
+              <td class="center"><input type="radio" name="sym_watery_stool" value="Yes" data-field="sym_watery_stool"></td>
+              <td class="center"><input type="radio" name="sym_watery_stool" value="No" data-field="sym_watery_stool"></td>
+              <td class="center"><input type="radio" name="sym_watery_stool" value="Unknown" data-field="sym_watery_stool"></td>
+              <td><input type="text" class="w-sm" data-field="sym_watery_stool_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_watery_stool_note"></td>
+            </tr>
+            <tr>
+              <td><strong>Soft stool</strong></td>
+              <td class="center"><input type="radio" name="sym_soft_stool" value="Yes" data-field="sym_soft_stool"></td>
+              <td class="center"><input type="radio" name="sym_soft_stool" value="No" data-field="sym_soft_stool"></td>
+              <td class="center"><input type="radio" name="sym_soft_stool" value="Unknown" data-field="sym_soft_stool"></td>
+              <td><input type="text" class="w-sm" data-field="sym_soft_stool_date" placeholder="YYYY-MM-DD"></td>
+              <td>Frequency: <input type="text" class="w-xs" data-field="soft_stool_freq"> times/day (&gt;2 times/day)</td>
+            </tr>
+            <tr>
+              <td><strong>Bloody stool</strong></td>
+              <td class="center"><input type="radio" name="sym_bloody_stool" value="Yes" data-field="sym_bloody_stool"></td>
+              <td class="center"><input type="radio" name="sym_bloody_stool" value="No" data-field="sym_bloody_stool"></td>
+              <td class="center"><input type="radio" name="sym_bloody_stool" value="Unknown" data-field="sym_bloody_stool"></td>
+              <td><input type="text" class="w-sm" data-field="sym_bloody_stool_date" placeholder="YYYY-MM-DD"></td>
+              <td>Frequency: <input type="text" class="w-xs" data-field="bloody_stool_freq"> times/day (&gt;2 times/day)</td>
+            </tr>
+            <tr>
+              <td><strong>Mucoid stool</strong></td>
+              <td class="center"><input type="radio" name="sym_mucoid_stool" value="Yes" data-field="sym_mucoid_stool"></td>
+              <td class="center"><input type="radio" name="sym_mucoid_stool" value="No" data-field="sym_mucoid_stool"></td>
+              <td class="center"><input type="radio" name="sym_mucoid_stool" value="Unknown" data-field="sym_mucoid_stool"></td>
+              <td><input type="text" class="w-sm" data-field="sym_mucoid_stool_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_mucoid_stool_note"></td>
+            </tr>
+            <tr>
+              <td><strong>Vomiting</strong></td>
+              <td class="center"><input type="radio" name="sym_vomiting" value="Yes" data-field="sym_vomiting"></td>
+              <td class="center"><input type="radio" name="sym_vomiting" value="No" data-field="sym_vomiting"></td>
+              <td class="center"><input type="radio" name="sym_vomiting" value="Unknown" data-field="sym_vomiting"></td>
+              <td><input type="text" class="w-sm" data-field="sym_vomiting_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_vomiting_note"></td>
+            </tr>
+            <tr>
+              <td><strong>Liver abscess</strong></td>
+              <td class="center"><input type="radio" name="sym_liver_abscess" value="Yes" data-field="sym_liver_abscess"></td>
+              <td class="center"><input type="radio" name="sym_liver_abscess" value="No" data-field="sym_liver_abscess"></td>
+              <td class="center"><input type="radio" name="sym_liver_abscess" value="Unknown" data-field="sym_liver_abscess"></td>
+              <td><input type="text" class="w-sm" data-field="sym_liver_abscess_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_liver_abscess_note"></td>
+            </tr>
+            <tr>
+              <td><strong>Skin rash</strong></td>
+              <td class="center"><input type="radio" name="sym_skin_rash" value="Yes" data-field="sym_skin_rash"></td>
+              <td class="center"><input type="radio" name="sym_skin_rash" value="No" data-field="sym_skin_rash"></td>
+              <td class="center"><input type="radio" name="sym_skin_rash" value="Unknown" data-field="sym_skin_rash"></td>
+              <td><input type="text" class="w-sm" data-field="sym_skin_rash_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_skin_rash_note"></td>
+            </tr>
+            <tr>
+              <td><strong>Jaundice</strong></td>
+              <td class="center"><input type="radio" name="sym_jaundice" value="Yes" data-field="sym_jaundice"></td>
+              <td class="center"><input type="radio" name="sym_jaundice" value="No" data-field="sym_jaundice"></td>
+              <td class="center"><input type="radio" name="sym_jaundice" value="Unknown" data-field="sym_jaundice"></td>
+              <td><input type="text" class="w-sm" data-field="sym_jaundice_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_jaundice_note"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. VACCINATION HISTORY -->
+    <section id="sec-vaccine" class="section-card">
+      <h2 class="section-title">💉 Vaccination History (Applicable for Hepatitis A)</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:11%;">Dose</th>
+              <th class="center" style="width:8%;">Unknown</th>
+              <th class="center" style="width:7%;">No</th>
+              <th class="center" style="width:7%;">Yes</th>
+              <th style="width:14%;">Vaccine Type (HAV)</th>
+              <th style="width:13%;">Date Administered</th>
+              <th style="width:13%;">Manufacturer / Brand</th>
+              <th style="width:12%;">Lot Number</th>
+              <th style="width:15%;">Data Source (NIIS, Vaccination Card, etc.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1st Dose</strong></td>
+              <td class="center"><input type="radio" name="hav_dose1" value="Unknown" data-field="hav_dose1"></td>
+              <td class="center"><input type="radio" name="hav_dose1" value="No" data-field="hav_dose1"></td>
+              <td class="center"><input type="radio" name="hav_dose1" value="Yes" data-field="hav_dose1"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d1_type"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d1_date"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d1_brand"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d1_lot"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d1_source"></td>
+            </tr>
+            <tr>
+              <td><strong>2nd Dose</strong></td>
+              <td class="center"><input type="radio" name="hav_dose2" value="Unknown" data-field="hav_dose2"></td>
+              <td class="center"><input type="radio" name="hav_dose2" value="No" data-field="hav_dose2"></td>
+              <td class="center"><input type="radio" name="hav_dose2" value="Yes" data-field="hav_dose2"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d2_type"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d2_date"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d2_brand"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d2_lot"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d2_source"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. PRIMARY DRINKING WATER SOURCE -->
+    <section id="sec-water" class="section-card">
+      <h2 class="section-title">💧 Primary Drinking Water Source</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2" style="width:14%;">Location</th>
+              <th colspan="4" class="center">Type of Water</th>
+              <th colspan="2" class="center">Boiled?</th>
+            </tr>
+            <tr>
+              <th class="center">Tap Water</th>
+              <th class="center">Filtered Water</th>
+              <th class="center">Bottled Water (e.g., distilled, mineral)</th>
+              <th class="center">Other Natural Water (e.g., groundwater, well, mountain spring, river/stream)</th>
+              <th class="center" style="width:10%;">Yes</th>
+              <th class="center" style="width:10%;">No</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Home</strong></td>
+              <td class="center"><input type="checkbox" data-field="water_home_tap"></td>
+              <td class="center"><input type="checkbox" data-field="water_home_filtered"></td>
+              <td class="center"><input type="checkbox" data-field="water_home_bottled"></td>
+              <td class="center"><input type="checkbox" data-field="water_home_natural"></td>
+              <td class="center"><input type="radio" name="water_home_boiled" value="Yes" data-field="water_home_boiled"></td>
+              <td class="center"><input type="radio" name="water_home_boiled" value="No" data-field="water_home_boiled"></td>
+            </tr>
+            <tr>
+              <td><strong>School</strong></td>
+              <td class="center"><input type="checkbox" data-field="water_school_tap"></td>
+              <td class="center"><input type="checkbox" data-field="water_school_filtered"></td>
+              <td class="center"><input type="checkbox" data-field="water_school_bottled"></td>
+              <td class="center"><input type="checkbox" data-field="water_school_natural"></td>
+              <td class="center"><input type="radio" name="water_school_boiled" value="Yes" data-field="water_school_boiled"></td>
+              <td class="center"><input type="radio" name="water_school_boiled" value="No" data-field="water_school_boiled"></td>
+            </tr>
+            <tr>
+              <td><strong>Workplace</strong></td>
+              <td class="center"><input type="checkbox" data-field="water_work_tap"></td>
+              <td class="center"><input type="checkbox" data-field="water_work_filtered"></td>
+              <td class="center"><input type="checkbox" data-field="water_work_bottled"></td>
+              <td class="center"><input type="checkbox" data-field="water_work_natural"></td>
+              <td class="center"><input type="radio" name="water_work_boiled" value="Yes" data-field="water_work_boiled"></td>
+              <td class="center"><input type="radio" name="water_work_boiled" value="No" data-field="water_work_boiled"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. DIETARY HISTORY -->
+    <section id="sec-diet" class="section-card">
+      <h2 class="section-title">🍽️ Dietary History</h2>
+
+      <div class="table-wrap">
+        <table id="dietTable">
+          <thead>
+            <tr>
+              <th style="width:12%;">Date/Time</th>
+              <th style="width:11%;">Meal</th>
+              <th style="width:14%;">Consumed unusual or potentially contaminated high-risk food?</th>
+              <th style="width:18%;">Dining Venue Category</th>
+              <th style="width:15%;">Venue or Supplier Name</th>
+              <th style="width:30%;">Name of High-Risk Food/Drink</th>
+            </tr>
+          </thead>
+          <tbody id="dietTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer-actions">
+        <button type="button" class="btn btn-draft" id="btnAddDietRow">➕ Add Dietary Row</button>
+      </div>
+    </section>
+
+    <!-- 6. CHRONIC DISEASES -->
+    <section id="sec-chronic" class="section-card">
+      <h2 class="section-title">🏥 History of Chronic Diseases and Related Risk Factors</h2>
+
+      <div class="field-row">
+        <label class="choice-label"><input type="checkbox" data-field="chronic_none"> None</label>
+        <label class="choice-label"><input type="checkbox" data-field="chronic_yes"> Yes:</label>
+      </div>
+
+      <div class="chronic-grid">
+        <label class="choice-label"><input type="checkbox" data-field="chr_mental"> Mental illness</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_neuro"> Neuromuscular disease</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_diabetes"> Diabetes mellitus</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_metabolic"> Metabolic disease (e.g., hyperlipidemia, excluding diabetes)</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_asthma"> Asthma</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_lung"> Chronic lung disease (e.g., bronchiectasis, COPD, excluding asthma)</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_cvd"> Cardiovascular disease (excluding hypertension)</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_liver"> Liver disease (e.g., hepatitis, cirrhosis)</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_kidney"> Kidney disease (e.g., chronic renal insufficiency, long-term hemodialysis or peritoneal dialysis)</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_cancer"> Active/uncured cancer currently under treatment</label>
+        <div class="field-group">
+          <label class="choice-label"><input type="checkbox" data-field="chr_immuno"> Immunocompromised status, specify:</label>
+          <input type="text" class="w-sm" data-field="chr_immuno_spec">
+        </div>
+        <label class="choice-label"><input type="checkbox" data-field="chr_obesity"> Obesity (BMI ≧ 30)</label>
+        <div class="field-group" style="grid-column:1 / -1;">
+          <label class="choice-label"><input type="checkbox" data-field="chr_other"> Other, specify:</label>
+          <input type="text" class="w-lg" data-field="chr_other_spec">
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CAREGIVING CONDITIONS -->
+    <section id="sec-caregiving" class="section-card">
+      <h2 class="section-title">👶 Caregiving Conditions (for young children/dependents)</h2>
+
+      <div class="field-row">
+        <span class="field-label">1. Method of feeding:</span>
+        <input type="text" class="w-lg" data-field="care_feeding_method">
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">2. Does the caregiver pre-chew food before feeding?</span>
+        <label class="choice-label"><input type="radio" name="care_prechew" value="No" data-field="care_prechew"> No</label>
+        <label class="choice-label"><input type="radio" name="care_prechew" value="Yes" data-field="care_prechew"> Yes</label>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">3. Does the patient wear diapers?</span>
+        <div>
+          <label class="choice-label"><input type="radio" name="care_diapers" value="No" data-field="care_diapers"> No</label>
+          <label class="choice-label"><input type="radio" name="care_diapers" value="Yes" data-field="care_diapers"> Yes</label>
+          <div class="indent-box">
+            <div class="field-group">
+              <span>A. Type of diaper:</span>
+              <input type="text" class="w-md" data-field="diaper_type">
+            </div>
+            <div class="field-group">
+              <span>B. Disposal method after changing:</span>
+              <input type="text" class="w-md" data-field="diaper_disposal">
+            </div>
+            <div class="field-group">
+              <span>C. Did the caregiver wash hands after changing diapers?</span>
+              <label class="choice-label"><input type="radio" name="diaper_wash_cg" value="No" data-field="diaper_wash_cg"> No</label>
+              <label class="choice-label"><input type="radio" name="diaper_wash_cg" value="Yes" data-field="diaper_wash_cg"> Yes</label>
+            </div>
+            <div class="field-group">
+              <span>D. Were the child's hands washed?</span>
+              <label class="choice-label"><input type="radio" name="diaper_wash_child" value="No" data-field="diaper_wash_child"> No</label>
+              <label class="choice-label"><input type="radio" name="diaper_wash_child" value="Yes" data-field="diaper_wash_child"> Yes</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">4. Daily habits:</span>
+        <label class="choice-label"><input type="checkbox" data-field="habit_none"> None</label>
+        <label class="choice-label"><input type="checkbox" data-field="habit_biting"> Biting objects</label>
+        <label class="choice-label"><input type="checkbox" data-field="habit_licking"> Licking objects</label>
+        <label class="choice-label"><input type="checkbox" data-field="habit_nose"> Picking nose</label>
+        <label class="choice-label"><input type="checkbox" data-field="habit_buttocks"> Scratching buttocks</label>
+        <div class="field-group">
+          <label class="choice-label"><input type="checkbox" data-field="habit_other"> Other:</label>
+          <input type="text" class="w-sm" data-field="habit_other_spec">
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LIVING ENVIRONMENT -->
+    <section id="sec-environment" class="section-card">
+      <h2 class="section-title">🏡 Living Environment</h2>
+
+      <div class="field-row">
+        <span class="field-label">1. How is household wastewater discharged?</span>
+        <label class="choice-label"><input type="radio" name="env_wastewater" value="Sanitary sewer" data-field="env_wastewater"> Sanitary sewer</label>
+        <label class="choice-label"><input type="radio" name="env_wastewater" value="Directly into drainage ditch" data-field="env_wastewater"> Directly into drainage ditch.</label>
+        <span class="field-label">Is it covered?</span>
+        <label class="choice-label"><input type="radio" name="env_wastewater_covered" value="No" data-field="env_wastewater_covered"> No</label>
+        <label class="choice-label"><input type="radio" name="env_wastewater_covered" value="Yes" data-field="env_wastewater_covered"> Yes</label>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">2. Was there any flooding within the maximum incubation period prior to symptom onset?</span>
+        <label class="choice-label"><input type="radio" name="env_flooding" value="No" data-field="env_flooding"> No</label>
+        <label class="choice-label"><input type="radio" name="env_flooding" value="Yes" data-field="env_flooding"> Yes, affected area:</label>
+        <input type="text" class="w-md" data-field="env_flooding_area">
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">3. Toilet facility:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="env_toilet" value="No" data-field="env_toilet"> No (Where is the patient's excrement disposed of?</label>
+            <input type="text" class="w-md" data-field="env_excrement_disposal">)
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="env_toilet" value="Yes" data-field="env_toilet"> Yes (</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_private"> Private</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_shared"> Shared among</label>
+            <input type="text" class="w-xs" data-field="toilet_shared_households"> households)
+          </div>
+          <div class="field-group">
+            <strong>Type:</strong>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_flush_septic"> Flush toilet (with septic tank)</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_pour_no_septic"> Pour-flush/cesspool (without septic tank)</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_pit"> Simple pit latrine (no flushing device) (</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_pit_uncovered"> Uncovered</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_pit_covered"> Covered)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">4. Presence of flies inside or outside the residence?</span>
+        <label class="choice-label"><input type="radio" name="env_flies" value="No" data-field="env_flies"> No</label>
+        <label class="choice-label"><input type="radio" name="env_flies" value="Yes" data-field="env_flies"> Yes</label>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">5. Vegetable garden around the residence?</span>
+        <label class="choice-label"><input type="radio" name="env_garden" value="No" data-field="env_garden"> No</label>
+        <label class="choice-label"><input type="radio" name="env_garden" value="Yes" data-field="env_garden"> Yes.</label>
+        <span class="field-label">Fertilizer source:</span>
+        <label class="choice-label"><input type="checkbox" data-field="fert_chemical"> Chemical fertilizer</label>
+        <label class="choice-label"><input type="checkbox" data-field="fert_organic"> Organic fertilizer</label>
+        <label class="choice-label"><input type="checkbox" data-field="fert_nightsoil"> Human/animal waste (night soil)</label>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">6. Is there an underground water storage tank at home (or in the community)?</span>
+        <label class="choice-label"><input type="radio" name="env_ug_tank" value="No" data-field="env_ug_tank"> No</label>
+        <label class="choice-label"><input type="radio" name="env_ug_tank" value="Yes" data-field="env_ug_tank"> Yes</label>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">7. Preliminary water quality observation:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <span>Observation location:</span>
+            <input type="text" class="w-md" data-field="wq_location">
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="wq_turbid"> Turbid</label>
+            <label class="choice-label"><input type="checkbox" data-field="wq_clear"> Clear</label>
+            <label class="choice-label"><input type="checkbox" data-field="wq_algae"> Algae in water storage tank</label>
+            <label class="choice-label"><input type="checkbox" data-field="wq_foreign"> Foreign matter/contamination (e.g., insects, debris)</label>
+            <label class="choice-label"><input type="checkbox" data-field="wq_filter"> Filtration system installed</label>
+            <label class="choice-label"><input type="checkbox" data-field="wq_other"> Other, specify:</label>
+            <input type="text" class="w-sm" data-field="wq_other_spec">
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">8. Distance between water source/storage tank (excluding tap water) and toilet:</span>
+        <span>Location of water source and toilet:</span>
+        <input type="text" class="w-md" data-field="dist_wt_loc">
+        <span>Distance:</span>
+        <input type="text" class="w-xs" data-field="dist_wt_m"> meters
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">9. Separation of cooking area and toilet water pipes:</span>
+        <span>Location of cooking area and toilet:</span>
+        <input type="text" class="w-sm" data-field="dist_ct_loc">
+        <span>Distance:</span>
+        <input type="text" class="w-xs" data-field="dist_ct_m"> meters
+        <span class="field-label">Possibility of cross-connection (including pipe leakage/contamination)?</span>
+        <label class="choice-label"><input type="radio" name="env_cross_conn" value="No" data-field="env_cross_conn"> No</label>
+        <label class="choice-label"><input type="radio" name="env_cross_conn" value="Yes" data-field="env_cross_conn"> Yes</label>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">10. Was there a water outage at home (or in the community) within the maximum incubation period prior to symptom onset?</span>
+        <div>
+          <label class="choice-label"><input type="radio" name="env_outage" value="No" data-field="env_outage"> No</label>
+          <label class="choice-label"><input type="radio" name="env_outage" value="Yes" data-field="env_outage"> Yes</label>
+
+          <div class="indent-box">
+            <div class="field-group">
+              <span>A. Alternative water source during outage?</span>
+              <label class="choice-label"><input type="radio" name="outage_alt" value="No" data-field="outage_alt"> No</label>
+              <label class="choice-label"><input type="radio" name="outage_alt" value="Yes" data-field="outage_alt"> Yes, specify:</label>
+              <input type="text" class="w-md" data-field="outage_alt_spec">
+            </div>
+            <div class="field-group">
+              <span>B. Unusual odor after water supply resumed?</span>
+              <label class="choice-label"><input type="radio" name="outage_odor" value="No" data-field="outage_odor"> No</label>
+              <label class="choice-label"><input type="radio" name="outage_odor" value="Yes" data-field="outage_odor"> Yes, specify:</label>
+              <input type="text" class="w-md" data-field="outage_odor_spec">
+            </div>
+            <div class="field-group">
+              <span>C. Color of water after water supply resumed:</span>
+              <label class="choice-label"><input type="checkbox" data-field="outage_col_colorless"> Colorless</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_col_yellow"> Yellow</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_col_brown"> Brown</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_col_other"> Other, specify:</label>
+              <input type="text" class="w-sm" data-field="outage_col_spec">
+            </div>
+            <div class="field-group">
+              <span>D. Used home water to brush teeth/rinse mouth after resumption?</span>
+              <label class="choice-label"><input type="radio" name="outage_teeth" value="No" data-field="outage_teeth"> No</label>
+              <label class="choice-label"><input type="radio" name="outage_teeth" value="Yes" data-field="outage_teeth"> Yes</label>
+            </div>
+            <div class="field-group">
+              <span>E. Used home water to wash face after resumption?</span>
+              <label class="choice-label"><input type="radio" name="outage_face" value="No" data-field="outage_face"> No</label>
+              <label class="choice-label"><input type="radio" name="outage_face" value="Yes" data-field="outage_face"> Yes</label>
+            </div>
+            <div class="field-group">
+              <span>F. Boiled home drinking water after resumption?</span>
+              <label class="choice-label"><input type="radio" name="outage_boiled" value="No" data-field="outage_boiled"> No</label>
+              <label class="choice-label"><input type="radio" name="outage_boiled" value="Yes" data-field="outage_boiled"> Yes</label>
+            </div>
+            <div class="field-group">
+              <span>G. Source of drinking water after resumption (multiple choices allowed):</span>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_boiled"> Boiled water</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_dispenser"> Water dispenser</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_mineral"> Mineral water</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_distilled"> Distilled water</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_ro"> Reverse Osmosis (RO) water</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_other"> Other, specify:</label>
+              <input type="text" class="w-sm" data-field="outage_src_spec">
+            </div>
+            <div class="field-group">
+              <span>H. Still used home water while symptomatic?</span>
+              <label class="choice-label"><input type="radio" name="outage_sym_water" value="No" data-field="outage_sym_water"> No</label>
+              <label class="choice-label"><input type="radio" name="outage_sym_water" value="Yes" data-field="outage_sym_water"> Yes</label>
+            </div>
+            <div class="field-group">
+              <span>I. Daily meals during outage:</span>
+              <label class="choice-label"><input type="checkbox" data-field="outage_meal_home"> At home, approx.</label>
+              <input type="text" class="w-xs" data-field="outage_meal_home_n"> times
+              <label class="choice-label"><input type="checkbox" data-field="outage_meal_out"> Eating out, approx.</label>
+              <input type="text" class="w-xs" data-field="outage_meal_out_n"> times
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. HYGIENE HABITS -->
+    <section id="sec-hygiene" class="section-card">
+      <h2 class="section-title">🧼 Hygiene Habits</h2>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">1. How often do you wash your hands after using the toilet (including hand sanitizer)?</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="hyg_toilet_freq" value="Always" data-field="hyg_toilet_freq"> Always</label>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_freq" value="Often (>75%)" data-field="hyg_toilet_freq"> Often (&gt;75% of the time)</label>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_freq" value="Sometimes (>33%)" data-field="hyg_toilet_freq"> Sometimes (&gt;33% of the time)</label>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_freq" value="Rarely" data-field="hyg_toilet_freq"> Rarely (only when reminded)</label>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_freq" value="Never" data-field="hyg_toilet_freq"> Never</label>
+          </div>
+          <div class="field-group">
+            <strong>If yes, do you use soap?</strong>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_soap" value="No" data-field="hyg_toilet_soap"> No</label>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_soap" value="Yes" data-field="hyg_toilet_soap"> Yes (</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_toilet_soap_freq"> Frequently</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_toilet_soap_occ"> Occasionally</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_toilet_soap_rare"> Rarely)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">2. How often do you wash your hands before every meal (including hand sanitizer)?</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="hyg_meal_freq" value="Always" data-field="hyg_meal_freq"> Always</label>
+            <label class="choice-label"><input type="radio" name="hyg_meal_freq" value="Often (>=2 of 3)" data-field="hyg_meal_freq"> Often (at least 2 of 3 meals)</label>
+            <label class="choice-label"><input type="radio" name="hyg_meal_freq" value="Sometimes (2 of 3)" data-field="hyg_meal_freq"> Sometimes (regularly 2 of 3 meals)</label>
+            <label class="choice-label"><input type="radio" name="hyg_meal_freq" value="Rarely" data-field="hyg_meal_freq"> Rarely (only when reminded)</label>
+            <label class="choice-label"><input type="radio" name="hyg_meal_freq" value="Never" data-field="hyg_meal_freq"> Never</label>
+          </div>
+          <div class="field-group">
+            <strong>If yes, do you use soap?</strong>
+            <label class="choice-label"><input type="radio" name="hyg_meal_soap" value="No" data-field="hyg_meal_soap"> No</label>
+            <label class="choice-label"><input type="radio" name="hyg_meal_soap" value="Yes" data-field="hyg_meal_soap"> Yes (</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_meal_soap_freq"> Frequently</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_meal_soap_occ"> Occasionally</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_meal_soap_rare"> Rarely)</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. HIGH-RISK BEHAVIORS -->
+    <section id="sec-risk" class="section-card">
+      <h2 class="section-title">⚠️ High-Risk Behaviors</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:32%;">Risk Behavior</th>
+              <th class="center" style="width:6%;">Yes</th>
+              <th class="center" style="width:6%;">No</th>
+              <th style="width:12%;">Date</th>
+              <th style="width:14%;">Contact Person</th>
+              <th style="width:14%;">Location</th>
+              <th style="width:16%;">Description / Notes</th>
+            </tr>
+          </thead>
+          <tbody id="riskTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11. MEDICAL CARE RECORDS -->
+    <section id="sec-medical" class="section-card">
+      <h2 class="section-title">🏥 Medical Care Records</h2>
+
+      <div class="field-row">
+        <span class="field-label">1. Sought medical attention?</span>
+        <label class="choice-label"><input type="radio" name="med_sought" value="No" data-field="med_sought"> No</label>
+        <label class="choice-label"><input type="radio" name="med_sought" value="Yes" data-field="med_sought"> Yes</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">Date of Visit</th>
+              <th style="width:28%;">Medical Institution</th>
+              <th style="width:24%;">Department</th>
+              <th style="width:28%;">Diagnosis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" class="w-md" data-field="med_v1_date"></td>
+              <td><input type="text" class="w-full" data-field="med_v1_inst"></td>
+              <td><input type="text" class="w-full" data-field="med_v1_dept"></td>
+              <td><input type="text" class="w-full" data-field="med_v1_diag"></td>
+            </tr>
+            <tr>
+              <td><input type="text" class="w-md" data-field="med_v2_date"></td>
+              <td><input type="text" class="w-full" data-field="med_v2_inst"></td>
+              <td><input type="text" class="w-full" data-field="med_v2_dept"></td>
+              <td><input type="text" class="w-full" data-field="med_v2_diag"></td>
+            </tr>
+            <tr>
+              <td><input type="text" class="w-md" data-field="med_v3_date"></td>
+              <td><input type="text" class="w-full" data-field="med_v3_inst"></td>
+              <td><input type="text" class="w-full" data-field="med_v3_dept"></td>
+              <td><input type="text" class="w-full" data-field="med_v3_diag"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">2. Self-medicated?</span>
+        <label class="choice-label"><input type="radio" name="med_self" value="No" data-field="med_self"> No</label>
+        <label class="choice-label"><input type="radio" name="med_self" value="Yes" data-field="med_self"> Yes.</label>
+        <span>Specify medication name:</span>
+        <input type="text" class="w-md" data-field="med_self_name">
+        <span>Frequency:</span>
+        <input type="text" class="w-sm" data-field="med_self_freq">
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">3. Is this a foreign worker health examination?</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div>
+            <label class="choice-label"><input type="radio" name="med_fw_exam" value="No" data-field="med_fw_exam"> No</label>
+            <label class="choice-label"><input type="radio" name="med_fw_exam" value="Yes" data-field="med_fw_exam"> Yes</label>
+          </div>
+          <div class="field-group">
+            <strong>Exam schedule:</strong>
+            <label class="choice-label"><input type="checkbox" data-field="fw_3d"> Within 3 days of entry</label>
+            <label class="choice-label"><input type="checkbox" data-field="fw_6m"> 6 months post-entry</label>
+            <label class="choice-label"><input type="checkbox" data-field="fw_18m"> 18 months post-entry</label>
+            <label class="choice-label"><input type="checkbox" data-field="fw_30m"> 30 months post-entry</label>
+            <label class="choice-label"><input type="checkbox" data-field="fw_not"> Not a foreign worker health exam</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">4. Ever tested for HIV antibodies?</span>
+        <label class="choice-label"><input type="radio" name="med_hiv" value="No" data-field="med_hiv"> No</label>
+        <label class="choice-label"><input type="radio" name="med_hiv" value="Yes" data-field="med_hiv"> Yes.</label>
+        <strong>Result:</strong>
+        <label class="choice-label"><input type="radio" name="med_hiv_res" value="Positive" data-field="med_hiv_res"> Positive</label>
+        <label class="choice-label"><input type="radio" name="med_hiv_res" value="Negative" data-field="med_hiv_res"> Negative</label>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">5. Hospitalization status:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="hosp_status" value="No" data-field="hosp_status"> No (</label>
+            <label class="choice-label"><input type="checkbox" data-field="hosp_no_care"> Did not seek care</label>
+            <label class="choice-label"><input type="checkbox" data-field="hosp_outpatient"> Outpatient only)</label>
+          </div>
+          <div>
+            <label class="choice-label"><input type="radio" name="hosp_status" value="Yes" data-field="hosp_status"> Yes</label>
+            <div class="indent-box">
+              <div class="field-group">
+                <span>A. Admission date:</span>
+                <input type="text" class="w-xs" data-field="hosp_adm_y"> (Y) /
+                <input type="text" class="w-xs" data-field="hosp_adm_m"> (M) /
+                <input type="text" class="w-xs" data-field="hosp_adm_d"> (D)
+                <span style="margin-left:10px;">Discharge date:</span>
+                <input type="text" class="w-xs" data-field="hosp_dis_y"> (Y) /
+                <input type="text" class="w-xs" data-field="hosp_dis_m"> (M) /
+                <input type="text" class="w-xs" data-field="hosp_dis_d"> (D)
+              </div>
+              <div class="field-group">
+                <span>B. Ward type:</span>
+                <label class="choice-label"><input type="checkbox" data-field="ward_general"> General ward</label>
+                <label class="choice-label"><input type="checkbox" data-field="ward_icu"> ICU</label>
+                <label class="choice-label"><input type="checkbox" data-field="ward_neg"> Negative pressure isolation ward</label>
+                <label class="choice-label"><input type="checkbox" data-field="ward_resp"> Respiratory isolation ward</label>
+                <label class="choice-label"><input type="checkbox" data-field="ward_enteric"> Enteric isolation ward</label>
+                <label class="choice-label"><input type="checkbox" data-field="ward_other"> Other, specify:</label>
+                <input type="text" class="w-sm" data-field="ward_other_spec">
+              </div>
+              <div class="field-group">
+                <span>C. Condition upon hospitalization:</span>
+                <label class="choice-label"><input type="checkbox" data-field="cond_intubated"> Intubated</label>
+                <label class="choice-label"><input type="checkbox" data-field="cond_gcs"> Altered consciousness, GCS score:</label>
+                <input type="text" class="w-xs" data-field="cond_gcs_score">
+                <label class="choice-label"><input type="checkbox" data-field="cond_clear"> Clear consciousness</label>
+                <label class="choice-label"><input type="checkbox" data-field="cond_support"> Supportive care</label>
+                <label class="choice-label"><input type="checkbox" data-field="cond_obs"> Discontinued medication / Observation</label>
+                <label class="choice-label"><input type="checkbox" data-field="cond_other"> Other, specify:</label>
+                <input type="text" class="w-sm" data-field="cond_other_spec">
+              </div>
+              <div class="field-group">
+                <span>D. Complications:</span>
+                <label class="choice-label"><input type="radio" name="hosp_comp" value="No" data-field="hosp_comp"> No</label>
+                <label class="choice-label"><input type="radio" name="hosp_comp" value="Yes" data-field="hosp_comp"> Yes, specify:</label>
+                <input type="text" class="w-md" data-field="hosp_comp_spec">
+              </div>
+              <div class="field-group">
+                <span>E. Hospital transfer:</span>
+                <label class="choice-label"><input type="radio" name="hosp_xfer" value="No" data-field="hosp_xfer"> No</label>
+                <label class="choice-label"><input type="radio" name="hosp_xfer" value="Yes" data-field="hosp_xfer"> Yes, Transferred to:</label>
+                <input type="text" class="w-md" data-field="hosp_xfer_to">
+                <span>Transfer date:</span>
+                <input type="text" class="w-xs" data-field="hosp_xfer_y"> (Y) /
+                <input type="text" class="w-xs" data-field="hosp_xfer_m"> (M) /
+                <input type="text" class="w-xs" data-field="hosp_xfer_d"> (D)
+                <span>Reason for transfer:</span>
+                <input type="text" class="w-md" data-field="hosp_xfer_reason">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">6. Current status:</span>
+        <label class="choice-label"><input type="checkbox" data-field="cur_alive"> Alive</label>
+        <div class="field-group">
+          <label class="choice-label"><input type="checkbox" data-field="cur_followup"> Under follow-up (duration:</label>
+          <input type="text" class="w-sm" data-field="cur_followup_dur">)
+        </div>
+        <label class="choice-label"><input type="checkbox" data-field="cur_ltfu"> Lost to follow-up</label>
+        <label class="choice-label"><input type="checkbox" data-field="cur_unable"> Unable to trace</label>
+        <div class="field-group">
+          <label class="choice-label"><input type="checkbox" data-field="cur_deceased"> Deceased, Date:</label>
+          <input type="text" class="w-xs" data-field="cur_dec_y"> (Y) /
+          <input type="text" class="w-xs" data-field="cur_dec_m"> (M) /
+          <input type="text" class="w-xs" data-field="cur_dec_d"> (D)
+        </div>
+        <div class="field-group">
+          <label class="choice-label"><input type="checkbox" data-field="cur_departed"> Departed country, Date:</label>
+          <input type="text" class="w-xs" data-field="cur_dep_y"> (Y) /
+          <input type="text" class="w-xs" data-field="cur_dep_m"> (M) /
+          <input type="text" class="w-xs" data-field="cur_dep_d"> (D)
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. TRAVEL HISTORY DURING INCUBATION PERIOD -->
+    <section id="sec-travel-inc" class="section-card">
+      <h2 class="section-title">✈️ Travel History During Incubation Period</h2>
+
+      <div class="field-row">
+        <span class="field-label">International:</span>
+        <label class="choice-label"><input type="radio" name="tr_inc_intl" value="No" data-field="tr_inc_intl"> No</label>
+        <label class="choice-label"><input type="radio" name="tr_inc_intl" value="Yes" data-field="tr_inc_intl"> Yes (fill in table below):</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:16%;">Date</th>
+              <th style="width:16%;">Country</th>
+              <th style="width:20%;">Location</th>
+              <th class="center" style="width:14%;">Tour Group Size</th>
+              <th class="center" style="width:16%;">No. of Symptomatic</th>
+              <th style="width:18%;">Symptom Onset Date</th>
+            </tr>
+          </thead>
+          <tbody id="trIncIntlBody"></tbody>
+        </table>
+      </div>
+
+      <div class="indent-box">
+        <div class="field-group">(1) Joined a tour group? <input type="text" class="w-sm" data-field="tr_inc_intl_tour"></div>
+        <div class="field-group">(2) Travel agency name: <input type="text" class="w-md" data-field="tr_inc_intl_agency">, Phone: <input type="text" class="w-sm" data-field="tr_inc_intl_agency_tel"></div>
+        <div class="field-group">(3) Tour guide name: <input type="text" class="w-md" data-field="tr_inc_intl_guide">, Phone: <input type="text" class="w-sm" data-field="tr_inc_intl_guide_tel"></div>
+        <div class="field-group">
+          (4) Purpose of travel:
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_tour"> Tourism</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_biz"> Business</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_rel"> Visiting relatives</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_fw"> Foreign worker</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_relig"> Religious activity</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_exch"> Exchange student</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_other"> Other, specify:</label>
+          <input type="text" class="w-sm" data-field="tr_inc_purp_other_spec">
+        </div>
+      </div>
+
+      <div class="field-row" style="margin-top:16px;">
+        <span class="field-label">Domestic:</span>
+        <label class="choice-label"><input type="radio" name="tr_inc_dom" value="No" data-field="tr_inc_dom"> No</label>
+        <label class="choice-label"><input type="radio" name="tr_inc_dom" value="Yes" data-field="tr_inc_dom"> Yes (fill in table below):</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">Date</th>
+              <th style="width:18%;">City / County</th>
+              <th style="width:20%;">Location</th>
+              <th style="width:20%;">Venue Name</th>
+              <th style="width:20%;">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="trIncDomBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 13. TRAVEL HISTORY DURING COMMUNICABLE PERIOD -->
+    <section id="sec-travel-inf" class="section-card">
+      <h2 class="section-title">🧳 Travel History During Communicable (Infectious) Period</h2>
+
+      <div class="field-row">
+        <span class="field-label">International:</span>
+        <label class="choice-label"><input type="radio" name="tr_inf_intl" value="No" data-field="tr_inf_intl"> No</label>
+        <label class="choice-label"><input type="radio" name="tr_inf_intl" value="Yes" data-field="tr_inf_intl"> Yes (fill in table below):</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:16%;">Date</th>
+              <th style="width:16%;">Country</th>
+              <th style="width:20%;">Location</th>
+              <th class="center" style="width:14%;">Tour Group Size</th>
+              <th class="center" style="width:16%;">No. of Symptomatic</th>
+              <th style="width:18%;">Symptom Onset Date</th>
+            </tr>
+          </thead>
+          <tbody id="trInfIntlBody"></tbody>
+        </table>
+      </div>
+
+      <div class="indent-box">
+        <div class="field-group">(1) Joined a tour group? <input type="text" class="w-sm" data-field="tr_inf_intl_tour"></div>
+        <div class="field-group">(2) Travel agency name: <input type="text" class="w-md" data-field="tr_inf_intl_agency">, Phone: <input type="text" class="w-sm" data-field="tr_inf_intl_agency_tel"></div>
+        <div class="field-group">(3) Tour guide name: <input type="text" class="w-md" data-field="tr_inf_intl_guide">, Phone: <input type="text" class="w-sm" data-field="tr_inf_intl_guide_tel"></div>
+        <div class="field-group">
+          (4) Purpose of travel:
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_tour"> Tourism</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_biz"> Business</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_rel"> Visiting relatives</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_fw"> Foreign worker</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_relig"> Religious activity</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_exch"> Exchange student</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_other"> Other, specify:</label>
+          <input type="text" class="w-sm" data-field="tr_inf_purp_other_spec">
+        </div>
+      </div>
+
+      <div class="field-row" style="margin-top:16px;">
+        <span class="field-label">Domestic:</span>
+        <label class="choice-label"><input type="radio" name="tr_inf_dom" value="No" data-field="tr_inf_dom"> No</label>
+        <label class="choice-label"><input type="radio" name="tr_inf_dom" value="Yes" data-field="tr_inf_dom"> Yes (fill in table below):</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">Date</th>
+              <th style="width:18%;">City / County</th>
+              <th style="width:20%;">Location</th>
+              <th style="width:20%;">Venue Name</th>
+              <th style="width:20%;">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="trInfDomBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 14. CLUSTER HISTORY -->
+    <section id="sec-cluster" class="section-card">
+      <h2 class="section-title">👥 Cluster History</h2>
+
+      <div class="field-row" style="flex-direction:column;align-items:flex-start;">
+        <span class="field-label">During patient's incubation period:</span>
+        <div class="field-group">
+          <span>Household contacts:</span> <input type="text" class="w-xs" data-field="cl_inc_hh"> people
+          <span>(No. with suspected symptoms:</span> <input type="text" class="w-xs" data-field="cl_inc_hh_sym">)
+        </div>
+        <div class="field-group">
+          <span>Non-household contacts (colleagues, classmates):</span> <input type="text" class="w-xs" data-field="cl_inc_nonhh"> people
+          <span>(No. with suspected symptoms:</span> <input type="text" class="w-xs" data-field="cl_inc_nonhh_sym">)
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">Contact Date</th>
+              <th style="width:34%;">Unit, Location (or Relationship to Case)</th>
+              <th class="center" style="width:16%;">No. to be Followed Up</th>
+              <th class="center" style="width:14%;">No. of Symptomatic</th>
+              <th style="width:18%;">Symptom Onset Date</th>
+            </tr>
+          </thead>
+          <tbody id="clIncBody"></tbody>
+        </table>
+      </div>
+
+      <div class="field-row" style="flex-direction:column;align-items:flex-start;margin-top:16px;">
+        <span class="field-label">During patient's communicable period:</span>
+        <div class="field-group">
+          <span>Household contacts:</span> <input type="text" class="w-xs" data-field="cl_inf_hh"> people
+          <span>(No. with suspected symptoms:</span> <input type="text" class="w-xs" data-field="cl_inf_hh_sym">)
+        </div>
+        <div class="field-group">
+          <span>Non-household contacts (colleagues, classmates):</span> <input type="text" class="w-xs" data-field="cl_inf_nonhh"> people
+          <span>(No. with suspected symptoms:</span> <input type="text" class="w-xs" data-field="cl_inf_nonhh_sym">)
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">Contact Date</th>
+              <th style="width:34%;">Unit, Location (or Relationship to Case)</th>
+              <th class="center" style="width:16%;">No. to be Followed Up</th>
+              <th class="center" style="width:14%;">No. of Symptomatic</th>
+              <th style="width:18%;">Symptom Onset Date</th>
+            </tr>
+          </thead>
+          <tbody id="clInfBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 15. DISINFECTION MEASURES -->
+    <section id="sec-disinfection" class="section-card">
+      <h2 class="section-title">🧴 Disinfection Measures</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">Target / Area</th>
+              <th class="center" style="width:16%;">Quantity Disinfected</th>
+              <th style="width:14%;">Unit</th>
+              <th style="width:22%;">Disinfectant Name</th>
+              <th style="width:20%;">Dosage / Amount Used</th>
+            </tr>
+          </thead>
+          <tbody id="disinfectBody"></tbody>
+        </table>
+      </div>
+
+      <div class="field-row" style="flex-direction:column;align-items:flex-start;margin-top:14px;">
+        <span class="field-label">Possible source of infection or related contact activities:</span>
+        <textarea class="form-textarea" data-field="possible_source_notes"></textarea>
+      </div>
+    </section>
+
+  </form>
+</main>
+
+<!-- Confirmation Modal -->
+<div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle">Confirm Action</h3>
+    <p id="modalDescription">Are you sure?</p>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="btnModalCancel">Cancel</button>
+      <button type="button" class="btn btn-submit" id="btnModalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // =========================================================================
+  // CONFIGURATION: Paste your Google Apps Script Web App URL here when ready
+  // =========================================================================
+  const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbydG8S3Sm8JiobhenucTJ9DII-Fzt9sH1ePkxFJTl07BmCCJr4RRI_O5raNIQPOUElI/exec";
+
+  const STORAGE_KEY = "enteric_investigation_form_draft_v1";
+  const form = document.getElementById("investigationForm");
+  const statusBanner = document.getElementById("statusBanner");
+  const statusMessage = document.getElementById("statusMessage");
+  const modalBackdrop = document.getElementById("confirmModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalDescription = document.getElementById("modalDescription");
+  const btnModalCancel = document.getElementById("btnModalCancel");
+  const btnModalConfirm = document.getElementById("btnModalConfirm");
+
+  let pendingModalCallback = null;
+  let fontLarge = false;
+  let dietRowCount = 0;
+
+  // Build Dietary History Row
+  function createDietRow(index) {
+    const tr = document.createElement("tr");
+    tr.dataset.dietRow = index;
+    tr.innerHTML = `
+      <td><input type="text" class="w-sm" data-field="diet_${index}_dt"></td>
+      <td>
+        <div class="td-choices">
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_meal_bf"> Breakfast</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_meal_lu"> Lunch</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_meal_dn"> Dinner</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_meal_ot"> Other</label>
+        </div>
+      </td>
+      <td>
+        <div class="td-choices">
+          <label class="choice-label"><input type="radio" name="diet_${index}_risk" value="Yes" data-field="diet_${index}_risk"> Yes</label>
+          <label class="choice-label"><input type="radio" name="diet_${index}_risk" value="No" data-field="diet_${index}_risk"> No</label>
+        </div>
+      </td>
+      <td>
+        <div class="td-choices">
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_rest"> Restaurant, hotel</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_banq"> Wedding, funeral, temple fair, or large banquet</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_sch"> School lunch</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_bento"> Takeout lunch box (bento)</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_street"> Street food / night market stall</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_cvs"> Convenience store</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_home"> Ate at home</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_other"> Other:</label>
+          <input type="text" class="w-sm" data-field="diet_${index}_ven_other_spec">
+        </div>
+      </td>
+      <td><input type="text" class="w-full" data-field="diet_${index}_supplier"></td>
+      <td>
+        <div class="td-choices">
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_salad"> Raw vegetables / salad</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_poultry"> Poultry (chicken, duck, goose)</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_egg"> Raw / undercooked eggs</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_meat"> Livestock meat (pork, beef, lamb)</label>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_meat_oth"> Other animal meat:</label>
+            <input type="text" class="w-sm" data-field="diet_${index}_food_meat_oth_spec">
+          </div>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_water"> Unboiled water</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_seafood"> Seafood (sashimi, raw shrimp, raw oysters, shellfish, roe)</label>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_sf_oth"> Other seafood:</label>
+            <input type="text" class="w-sm" data-field="diet_${index}_food_sf_oth_spec">
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_oth"> Other:</label>
+            <input type="text" class="w-sm" data-field="diet_${index}_food_oth_spec">
+          </div>
+        </div>
+      </td>
+    `;
+    return tr;
+  }
+
+  function initDynamicTables() {
+    const dietBody = document.getElementById("dietTableBody");
+    for (let i = 1; i <= 4; i++) {
+      dietBody.appendChild(createDietRow(i));
+      dietRowCount = i;
+    }
+
+    const riskItems = [
+      ["risk_endemic", "Contact with individuals from endemic areas (e.g., foreigners, foreign caregivers, recent returnees)"],
+      ["risk_farm", "Farm work or handling animal waste"],
+      ["risk_oral_anal", "Oral-anal contact or anal intercourse"],
+      ["risk_iv_drug", "Intravenous (IV) drug user"],
+      ["risk_needles", "Sharing needles/syringes"],
+      ["risk_transfusion", "Blood transfusion"],
+      ["risk_blood_60d", "Donated blood within 60 days prior to symptom onset"],
+      ["risk_water_act", "Other potentially infectious activities (e.g., swimming, playing in water, wading)"],
+      ["risk_sex_party", "Attended gatherings/parties involving sexual activity (e.g., home parties)"]
+    ];
+    const riskBody = document.getElementById("riskTableBody");
+    riskItems.forEach(([key, label]) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${label}</td>
+        <td class="center"><input type="radio" name="${key}" value="Yes" data-field="${key}"></td>
+        <td class="center"><input type="radio" name="${key}" value="No" data-field="${key}"></td>
+        <td><input type="text" class="w-sm" data-field="${key}_date"></td>
+        <td><input type="text" class="w-sm" data-field="${key}_person"></td>
+        <td><input type="text" class="w-sm" data-field="${key}_loc"></td>
+        <td><input type="text" class="w-full" data-field="${key}_desc"></td>
+      `;
+      riskBody.appendChild(tr);
+    });
+
+    function fillIntlTravel(tbodyId, prefix) {
+      const tbody = document.getElementById(tbodyId);
+      for (let r = 1; r <= 3; r++) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_date"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_country"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_loc"></td>
+          <td class="center"><input type="text" class="w-xs" data-field="${prefix}_r${r}_size"></td>
+          <td class="center"><input type="text" class="w-xs" data-field="${prefix}_r${r}_sym"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_onset"></td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function fillDomTravel(tbodyId, prefix) {
+      const tbody = document.getElementById(tbodyId);
+      for (let r = 1; r <= 4; r++) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input type="text" class="w-xs" data-field="${prefix}_r${r}_d1"> ~ <input type="text" class="w-xs" data-field="${prefix}_r${r}_d2"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_city"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_loc"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_venue"></td>
+          <td><input type="text" class="w-full" data-field="${prefix}_r${r}_notes"></td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    fillIntlTravel("trIncIntlBody", "tr_inc_intl");
+    fillDomTravel("trIncDomBody", "tr_inc_dom");
+    fillIntlTravel("trInfIntlBody", "tr_inf_intl");
+    fillDomTravel("trInfDomBody", "tr_inf_dom");
+
+    function fillClusterTable(tbodyId, prefix) {
+      const tbody = document.getElementById(tbodyId);
+      for (let r = 1; r <= 2; r++) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_date"></td>
+          <td><input type="text" class="w-full" data-field="${prefix}_r${r}_unit"></td>
+          <td class="center"><input type="text" class="w-xs" data-field="${prefix}_r${r}_fu"></td>
+          <td class="center"><input type="text" class="w-xs" data-field="${prefix}_r${r}_sym"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_onset"></td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    fillClusterTable("clIncBody", "cl_inc_tbl");
+    fillClusterTable("clInfBody", "cl_inf_tbl");
+
+    const disBody = document.getElementById("disinfectBody");
+    for (let r = 1; r <= 2; r++) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" class="w-full" data-field="dis_r${r}_target"></td>
+        <td class="center"><input type="text" class="w-xs" data-field="dis_r${r}_qty"></td>
+        <td><input type="text" class="w-xs" data-field="dis_r${r}_unit"></td>
+        <td><input type="text" class="w-sm" data-field="dis_r${r}_agent"></td>
+        <td><input type="text" class="w-sm" data-field="dis_r${r}_dosage"></td>
+      `;
+      disBody.appendChild(tr);
+    }
+  }
+
+  function showStatus(msg, type = "info") {
+    statusBanner.className = `status-banner show status-${type}`;
+    statusMessage.textContent = msg;
+  }
+
+  document.getElementById("btnDismissStatus").addEventListener("click", () => {
+    statusBanner.classList.remove("show");
+  });
+
+  function openConfirmModal(title, desc, onConfirm) {
+    modalTitle.textContent = title;
+    modalDescription.textContent = desc;
+    pendingModalCallback = onConfirm;
+    modalBackdrop.classList.add("show");
+  }
+
+  function closeConfirmModal() {
+    modalBackdrop.classList.remove("show");
+    pendingModalCallback = null;
+  }
+
+  btnModalCancel.addEventListener("click", closeConfirmModal);
+  modalBackdrop.addEventListener("click", (e) => {
+    if (e.target === modalBackdrop) closeConfirmModal();
+  });
+  btnModalConfirm.addEventListener("click", () => {
+    const fn = pendingModalCallback;
+    closeConfirmModal();
+    if (typeof fn === "function") fn();
+  });
+
+  function collectFormData() {
+    const data = {
+      _meta: {
+        exportedAt: new Date().toISOString(),
+        dietRowCount: dietRowCount
+      },
+      fields: {}
+    };
+
+    const inputs = form.querySelectorAll("[data-field]");
+    inputs.forEach(el => {
+      const key = el.getAttribute("data-field");
+      if (el.type === "checkbox") {
+        data.fields[key] = el.checked;
+      } else if (el.type === "radio") {
+        if (el.checked) {
+          data.fields[key] = el.value;
+        } else if (!(key in data.fields)) {
+          data.fields[key] = "";
+        }
+      } else {
+        data.fields[key] = el.value;
+      }
+    });
+    return data;
+  }
+
+  function applyFormData(data) {
+    if (!data || !data.fields) return;
+
+    const targetDietRows = (data._meta && data._meta.dietRowCount) ? data._meta.dietRowCount : 4;
+    const dietBody = document.getElementById("dietTableBody");
+    while (dietRowCount < targetDietRows) {
+      dietRowCount++;
+      dietBody.appendChild(createDietRow(dietRowCount));
+    }
+
+    const inputs = form.querySelectorAll("[data-field]");
+    inputs.forEach(el => {
+      const key = el.getAttribute("data-field");
+      if (!(key in data.fields)) return;
+      const val = data.fields[key];
+
+      if (el.type === "checkbox") {
+        el.checked = Boolean(val);
+      } else if (el.type === "radio") {
+        el.checked = (el.value === val);
+      } else {
+        el.value = val ?? "";
+      }
+    });
+  }
+
+  function saveDraft(silent = false) {
+    try {
+      const payload = collectFormData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      if (!silent) {
+        showStatus("Draft saved locally in this browser.", "success");
+      }
+    } catch (err) {
+      if (!silent) {
+        showStatus("Unable to save draft: " + err.message, "warn");
+      }
+    }
+  }
+
+  function loadDraft(silent = false) {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        if (!silent) showStatus("No saved draft found in this browser.", "warn");
+        return false;
+      }
+      const parsed = JSON.parse(raw);
+      applyFormData(parsed);
+      if (!silent) {
+        showStatus("Draft loaded from browser storage.", "success");
+      }
+      return true;
+    } catch (err) {
+      if (!silent) {
+        showStatus("Failed to load draft: " + err.message, "warn");
+      }
+      return false;
+    }
+  }
+
+  function clearFormFields() {
+    form.reset();
+    showStatus("All form fields have been cleared.", "info");
+  }
+
+  document.getElementById("btnSaveDraft").addEventListener("click", () => saveDraft(false));
+  document.getElementById("btnLoadDraft").addEventListener("click", () => loadDraft(false));
+
+  document.getElementById("btnClearForm").addEventListener("click", () => {
+    openConfirmModal(
+      "Clear All Form Inputs?",
+      "This will clear all entered values on the form. Your locally saved draft will remain unless you overwrite it.",
+      clearFormFields
+    );
+  });
+
+  document.getElementById("btnPrintPdf").addEventListener("click", () => {
+    window.print();
+  });
+
+  const btnFontToggle = document.getElementById("btnFontToggle");
+  btnFontToggle.addEventListener("click", () => {
+    fontLarge = !fontLarge;
+    document.documentElement.style.setProperty("--font-scale", fontLarge ? "1.16" : "1");
+    btnFontToggle.textContent = fontLarge ? "🔤 Font: Large" : "🔤 Font: Normal";
+    showStatus(fontLarge ? "Switched to larger senior-friendly font size." : "Switched to normal font size.", "info");
+  });
+
+  document.getElementById("btnAddDietRow").addEventListener("click", () => {
+    dietRowCount++;
+    document.getElementById("dietTableBody").appendChild(createDietRow(dietRowCount));
+    showStatus(`Added Dietary History Row #${dietRowCount}.`, "info");
+  });
+
+  // Cloud Submit Handler (Google Apps Script Web App Endpoint)
+  const btnSubmitForm = document.getElementById("btnSubmitForm");
+  btnSubmitForm.addEventListener("click", async () => {
+    if (!APPS_SCRIPT_WEB_APP_URL || APPS_SCRIPT_WEB_APP_URL.trim() === "") {
+      showStatus(
+        "Cloud endpoint not configured yet. Paste your Google Apps Script Web App URL into APPS_SCRIPT_WEB_APP_URL inside the script, or use Save Draft / Print PDF.",
+        "warn"
+      );
+      return;
+    }
+
+    openConfirmModal(
+      "Submit Investigation Form?",
+      "Once submitted, your responses will be sent securely to the receiving endpoint and your local browser draft will be cleared.",
+      async () => {
+        btnSubmitForm.disabled = true;
+        const originalText = btnSubmitForm.textContent;
+        btnSubmitForm.textContent = "⏳ Submitting...";
+        try {
+          const payload = collectFormData();
+          const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          localStorage.removeItem(STORAGE_KEY);
+          showStatus("Form submitted and local draft cleared for privacy.", "success");
+        } catch (err) {
+          showStatus("Submission error: " + err.message + ". Your draft is still preserved locally.", "warn");
+        } finally {
+          btnSubmitForm.disabled = false;
+          btnSubmitForm.textContent = originalText;
+        }
+      }
+    );
+  });
+
+  // Auto-save draft gently on input changes
+  let autoSaveTimer = null;
+  form.addEventListener("input", () => {
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(() => saveDraft(true), 800);
+  });
+  form.addEventListener("change", () => {
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(() => saveDraft(true), 400);
+  });
+
+  // Initialize tables and restore draft if present
+  initDynamicTables();
+  if (localStorage.getItem(STORAGE_KEY)) {
+    loadDraft(true);
+    showStatus("Restored previously saved local draft.", "info");
+  }
+})();
+</script>
+</body>
+</html>
