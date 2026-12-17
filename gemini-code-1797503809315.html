@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>腸道傳染病疫調單 | Enteric Infectious Disease Epidemiological Investigation Form</title>
+<style>
+  :root {
+    --bg-cream: #FFFDF7;
+    --card-white: #FFFFFF;
+    --mint-soft: #E8F5EE;
+    --mint-accent: #4A8B6F;
+    --sky-soft: #EBF4FA;
+    --sky-accent: #3B7A9E;
+    --apricot-soft: #FFF1E6;
+    --apricot-accent: #C97A42;
+    --rose-soft: #FCEEF2;
+    --rose-accent: #B85D78;
+    --text-main: #2B343B;
+    --text-muted: #5C6B73;
+    --border-soft: #D6E2E8;
+    --border-strong: #9EB3BE;
+    --font-scale: 1;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", "PingFang TC", sans-serif;
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.6;
+    color: var(--text-main);
+    background-color: var(--bg-cream);
+  }
+
+  /* Sticky Top Bar */
+  .top-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 253, 247, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 2px 10px rgba(43, 52, 59, 0.06);
+    padding: 10px 16px;
+  }
+
+  .toolbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    font-size: 1.05em;
+    color: var(--sky-accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--card-white);
+    color: var(--text-main);
+    padding: 8px 14px;
+    min-height: 40px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(43, 52, 59, 0.1);
+  }
+
+  .btn-submit {
+    background: var(--mint-accent);
+    border-color: var(--mint-accent);
+    color: #FFFFFF;
+  }
+
+  .btn-submit:hover {
+    background: #3C755C;
+  }
+
+  .btn-draft {
+    background: var(--sky-soft);
+    border-color: var(--sky-accent);
+    color: var(--sky-accent);
+  }
+
+  .btn-print {
+    background: var(--apricot-soft);
+    border-color: var(--apricot-accent);
+    color: #8F4E20;
+  }
+
+  .btn-clear {
+    background: var(--rose-soft);
+    border-color: var(--rose-accent);
+    color: #8E3D56;
+  }
+
+  .status-banner {
+    max-width: 1120px;
+    margin: 8px auto 0;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .status-banner.show {
+    display: flex;
+  }
+
+  .status-info {
+    background: var(--sky-soft);
+    color: #24526E;
+    border: 1px solid #B5D5E8;
+  }
+
+  .status-success {
+    background: var(--mint-soft);
+    color: #255741;
+    border: 1px solid #A8D5BE;
+  }
+
+  .status-warn {
+    background: var(--apricot-soft);
+    color: #7D4319;
+    border: 1px solid #EBC5A7;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px;
+    margin: 20px auto 60px;
+    padding: 0 16px;
+  }
+
+  .form-header-card {
+    background: linear-gradient(135deg, var(--sky-soft) 0%, var(--mint-soft) 100%);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(43, 52, 59, 0.05);
+  }
+
+  .form-header-card h1 {
+    margin: 0 0 6px;
+    font-size: 1.55em;
+    color: #1D3E52;
+  }
+
+  .form-header-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95em;
+  }
+
+  /* Quick Jump Nav */
+  .quick-nav {
+    background: var(--card-white);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .quick-nav-label {
+    font-weight: 700;
+    font-size: 0.88em;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+
+  .nav-pill {
+    text-decoration: none;
+    background: var(--bg-cream);
+    color: var(--text-main);
+    border: 1px solid var(--border-soft);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+
+  .nav-pill:hover {
+    background: var(--sky-soft);
+    border-color: var(--sky-accent);
+    color: var(--sky-accent);
+  }
+
+  /* Sections */
+  .section-card {
+    background: var(--card-white);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(43, 52, 59, 0.04);
+  }
+
+  .section-title {
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--sky-soft);
+    font-size: 1.22em;
+    color: #1F4961;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .subsection-title {
+    margin: 18px 0 10px;
+    font-size: 1.05em;
+    color: var(--mint-accent);
+    font-weight: 700;
+  }
+
+  .field-row {
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+
+  .field-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .field-label {
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  /* Inputs */
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  input[type="tel"],
+  textarea,
+  select {
+    font-family: inherit;
+    font-size: 0.95em;
+    color: var(--text-main);
+    background: #FAFBFD;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 7px 10px;
+    min-height: 36px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  input[type="date"]:focus,
+  input[type="tel"]:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    background: #FFFFFF;
+    border-color: var(--sky-accent);
+    box-shadow: 0 0 0 3px rgba(59, 122, 158, 0.15);
+  }
+
+  .w-xs { width: 76px; }
+  .w-sm { width: 120px; }
+  .w-md { width: 200px; }
+  .w-lg { width: 320px; max-width: 100%; }
+  .w-full { width: 100%; }
+
+  textarea.form-textarea {
+    width: 100%;
+    min-height: 84px;
+    resize: vertical;
+  }
+
+  /* Accessible Checkboxes & Radios */
+  .choice-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    min-height: 36px;
+    user-select: none;
+  }
+
+  .choice-label:hover {
+    background: var(--bg-cream);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    accent-color: var(--sky-accent);
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .indent-box {
+    margin-left: 20px;
+    padding-left: 14px;
+    border-left: 3px solid var(--mint-soft);
+    margin-top: 6px;
+    margin-bottom: 10px;
+  }
+
+  .chronic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 8px 14px;
+    margin-top: 8px;
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    margin: 12px 0 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+    background: var(--card-white);
+  }
+
+  th {
+    background: var(--sky-soft);
+    color: #1B4259;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 10px;
+    border: 1px solid var(--border-soft);
+    font-size: 0.9em;
+  }
+
+  th.center, td.center {
+    text-align: center;
+  }
+
+  td {
+    padding: 8px 10px;
+    border: 1px solid var(--border-soft);
+    vertical-align: top;
+    font-size: 0.92em;
+  }
+
+  tr:nth-child(even) td {
+    background: #FCFDFE;
+  }
+
+  .td-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .td-choices .choice-label {
+    min-height: 30px;
+    padding: 2px 4px;
+    font-size: 0.9em;
+  }
+
+  .table-footer-actions {
+    margin-top: -8px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 35, 42, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 16px;
+  }
+
+  .modal-backdrop.show {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--card-white);
+    border-radius: 16px;
+    max-width: 460px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-soft);
+  }
+
+  .modal-card h3 {
+    margin: 0 0 10px;
+    color: #1F4961;
+  }
+
+  .modal-card p {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 0.95em;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  /* Mobile Tweaks */
+  @media (max-width: 768px) {
+    .section-card {
+      padding: 16px 14px;
+    }
+    .form-header-card {
+      padding: 18px 16px;
+    }
+    .btn {
+      padding: 8px 11px;
+      font-size: 0.85em;
+    }
+    input[type="checkbox"],
+    input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+    }
+  }
+
+  /* Print Styles */
+  @media print {
+    .top-toolbar,
+    .quick-nav,
+    .table-footer-actions,
+    .modal-backdrop,
+    .status-banner {
+      display: none !important;
+    }
+
+    body {
+      background: #FFFFFF;
+      color: #000000;
+      font-size: 11pt;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .form-header-card,
+    .section-card {
+      box-shadow: none;
+      border: 1px solid #999999;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+    }
+
+    .section-card {
+      break-inside: auto;
+    }
+
+    .field-row,
+    .field-group,
+    tr {
+      break-inside: avoid;
+    }
+
+    .table-wrap {
+      overflow: visible;
+      border: none;
+    }
+
+    table {
+      min-width: 0;
+      width: 100%;
+      font-size: 9.5pt;
+    }
+
+    th, td {
+      padding: 5px 6px;
+      border: 1px solid #666666;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="tel"],
+    textarea,
+    select {
+      border: none;
+      border-bottom: 1px solid #555555;
+      border-radius: 0;
+      background: transparent;
+      padding: 2px 4px;
+      min-height: auto;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-toolbar" role="region" aria-label="Form Actions 表單操作">
+  <div class="toolbar-inner">
+    <div class="toolbar-title">
+      <span>🩺</span>
+      <span>腸道傳染病疫調單 / Enteric Disease Investigation Form</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-submit" id="btnSubmitForm">📤 送出至雲端 / Submit</button>
+      <button type="button" class="btn btn-draft" id="btnSaveDraft">💾 暫存草稿 / Save Draft</button>
+      <button type="button" class="btn" id="btnLoadDraft">📂 載入草稿 / Load Draft</button>
+      <button type="button" class="btn" id="btnFontToggle" title="Toggle Font Size">🔤 字體 / Font: 一般</button>
+      <button type="button" class="btn btn-print" id="btnPrintPdf">🖨️ 列印 / PDF</button>
+      <button type="button" class="btn btn-clear" id="btnClearForm">🗑️ 清除 / Clear</button>
+    </div>
+  </div>
+  <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+    <span id="statusMessage"></span>
+    <button type="button" class="btn" id="btnDismissStatus" style="min-height:28px;padding:2px 8px;font-size:0.8em;">✕</button>
+  </div>
+</div>
+
+<main class="container">
+  <div class="form-header-card">
+    <h1>腸道傳染病疫調單<br><span style="font-size:0.82em;font-weight:600;color:#2E5973;">Enteric Infectious Disease Epidemiological Investigation Form</span></h1>
+    <p>線上流行病學調查表單 — 完整保留官方範本所有欄位、勾選框與表格。草稿將自動暫存於此瀏覽器，成功送出至雲端後將自動清除。<br>Online Epidemiological Investigation Form — All sections, checkboxes, and tables preserved from the official template. Drafts auto-save locally in this browser and clear automatically upon successful cloud submission.</p>
+  </div>
+
+  <nav class="quick-nav" aria-label="Section Quick Jump 快速跳轉">
+    <span class="quick-nav-label">快速跳轉 / Jump to:</span>
+    <a class="nav-pill" href="#sec-basic">1. 基本資料 Basic Info</a>
+    <a class="nav-pill" href="#sec-symptoms">2. 發病史 Symptoms</a>
+    <a class="nav-pill" href="#sec-vaccine">3. 疫苗接種史 HAV Vaccine</a>
+    <a class="nav-pill" href="#sec-water">4. 主要飲水來源 Water</a>
+    <a class="nav-pill" href="#sec-diet">5. 飲食習慣 Diet</a>
+    <a class="nav-pill" href="#sec-chronic">6. 慢性疾病史 Chronic</a>
+    <a class="nav-pill" href="#sec-caregiving">7. 照顧情形 Caregiving</a>
+    <a class="nav-pill" href="#sec-environment">8. 生活環境 Environment</a>
+    <a class="nav-pill" href="#sec-hygiene">9. 衛生習慣 Hygiene</a>
+    <a class="nav-pill" href="#sec-risk">10. 危險行為 Risk</a>
+    <a class="nav-pill" href="#sec-medical">11. 就醫紀錄 Medical</a>
+    <a class="nav-pill" href="#sec-travel-inc">12. 潛伏期旅遊史 Travel (Inc.)</a>
+    <a class="nav-pill" href="#sec-travel-inf">13. 可傳染期旅遊史 Travel (Inf.)</a>
+    <a class="nav-pill" href="#sec-cluster">14. 群聚史 Cluster</a>
+    <a class="nav-pill" href="#sec-disinfection">15. 消毒情形 Disinfection</a>
+  </nav>
+
+  <form id="investigationForm" autocomplete="off">
+
+    <!-- 1. BASIC INFORMATION -->
+    <section id="sec-basic" class="section-card">
+      <h2 class="section-title">📋 基本資料 / Basic Information</h2>
+
+      <div class="field-row">
+        <span class="field-label">個案疫調時間 / Investigation Date:</span>
+        <input type="text" class="w-xs" data-field="inv_year" placeholder="YYYY"> 年(Y) /
+        <input type="text" class="w-xs" data-field="inv_month" placeholder="MM"> 月(M) /
+        <input type="text" class="w-xs" data-field="inv_day" placeholder="DD"> 日(D)
+        <span class="field-label" style="margin-left:12px;">編號 / Case No.:</span>
+        <input type="text" class="w-md" data-field="case_no">
+        <span class="field-label" style="margin-left:12px;">通報疾病 / Notified Disease:</span>
+        <input type="text" class="w-md" data-field="notified_disease">
+      </div>
+
+      <h3 class="subsection-title">個案基本資料 / Patient Demographics</h3>
+
+      <div class="field-row">
+        <span class="field-label">性別 / Sex:</span>
+        <label class="choice-label"><input type="radio" name="sex" value="Male" data-field="sex"> 男性 Male</label>
+        <label class="choice-label"><input type="radio" name="sex" value="Female" data-field="sex"> 女性 Female</label>
+
+        <span class="field-label" style="margin-left:16px;">婚姻狀況 / Marital Status:</span>
+        <label class="choice-label"><input type="radio" name="marital_status" value="Married" data-field="marital_status"> 已婚 Married</label>
+        <label class="choice-label"><input type="radio" name="marital_status" value="Single" data-field="marital_status"> 未婚 Single</label>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">國籍 / Nationality:</span>
+        <label class="choice-label"><input type="radio" name="nationality" value="Local" data-field="nationality"> 本國籍 Local</label>
+        <label class="choice-label"><input type="radio" name="nationality" value="Foreign" data-field="nationality"> 外國籍，國家/籍貫 / Foreign, Country/Origin:</label>
+        <input type="text" class="w-md" data-field="nationality_country">
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">居住地 / Residential Address:</span>
+        <input type="text" class="w-lg" style="flex:1;min-width:240px;" data-field="residential_address">
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">身分別 / Identity:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+          <label class="choice-label"><input type="checkbox" data-field="id_general_public"> 一般民眾 General public</label>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="id_student"> 學生，就讀學校 / Student, School:</label>
+            <input type="text" class="w-md" data-field="student_school">；
+            <span>班級 / Grade & Class:</span> <input type="text" class="w-xs" data-field="student_grade"> <span>年(Grade)</span> <input type="text" class="w-xs" data-field="student_class"> <span>班(Class)</span>；
+            <span>座號 / Seat No.:</span> <input type="text" class="w-xs" data-field="student_seat">；
+            <span>全班共 / Total students:</span> <input type="text" class="w-xs" data-field="student_total"> 人
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="id_infant"> 嬰兒，收托地點 / Infant, Childcare location:</label>
+            <input type="text" class="w-md" data-field="infant_location">，
+            <span>地址 / Address:</span> <input type="text" class="w-md" data-field="infant_address">；
+            <span>收托人數 / Enrolled:</span> <input type="text" class="w-xs" data-field="infant_count"> 人
+          </div>
+          <label class="choice-label"><input type="checkbox" data-field="id_foreign_worker"> 外籍工作者 Foreign worker</label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">教室面積約 / Classroom area (approx.):</span>
+        <input type="text" class="w-sm" data-field="classroom_area"> 坪 (ping)
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">托兒所（學校）之廁所是否堪用？ / Are the toilets at the childcare center (school) usable?</span>
+        <label class="choice-label"><input type="radio" name="toilet_usable" value="No" data-field="toilet_usable"> 否 No</label>
+        <label class="choice-label"><input type="radio" name="toilet_usable" value="Yes" data-field="toilet_usable"> 是 Yes</label>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">有無洗手設施？ / Are handwashing facilities available?</span>
+        <label class="choice-label"><input type="radio" name="handwash_facility" value="No" data-field="handwash_facility"> 無 No</label>
+        <label class="choice-label"><input type="radio" name="handwash_facility" value="Yes" data-field="handwash_facility"> 有 Yes</label>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">是否為人口密集機構住民或工作人員？ / Resident or staff of a populous institution?</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="populous_inst" value="Yes" data-field="populous_inst"> 是，機構別 / Yes, Type:</label>
+            <input type="text" class="w-sm" data-field="inst_type">，
+            <span>機構名稱 / Name:</span> <input type="text" class="w-md" data-field="inst_name">
+          </div>
+          <label class="choice-label"><input type="radio" name="populous_inst" value="No" data-field="populous_inst"> 否 No</label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">職業 / Occupation:</span>
+        <input type="text" class="w-md" data-field="occupation">；
+        <span class="field-label">服務單位 / Employer:</span>
+        <input type="text" class="w-md" data-field="employer">
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">服務地點 / Work Address:</span>
+        <input type="text" class="w-lg" style="flex:1;min-width:240px;" data-field="work_address">
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">主要照顧者 / Primary Caregiver:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="cg_grandparents"> 祖父母 Grandparents</label>
+            <label class="choice-label"><input type="checkbox" data-field="cg_parents"> 父母 Parents</label>
+            <label class="choice-label"><input type="checkbox" data-field="cg_self"> 自己 Self</label>
+            <label class="choice-label"><input type="checkbox" data-field="cg_relative"> 親戚，說明 / Relative:</label>
+            <input type="text" class="w-sm" data-field="cg_relative_spec">
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="cg_foreign"> 外籍僱傭，國籍 / Foreign worker, Nationality:</label>
+            <input type="text" class="w-sm" data-field="cg_foreign_nat">，
+            <span>最近一次入境 / Latest entry:</span>
+            <input type="text" class="w-xs" data-field="cg_entry_y"> 年(Y) /
+            <input type="text" class="w-xs" data-field="cg_entry_m"> 月(M) /
+            <input type="text" class="w-xs" data-field="cg_entry_d"> 日(D)
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="cg_other"> 其他，說明 / Other:</label>
+            <input type="text" class="w-sm" data-field="cg_other_spec">
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">若為女性，是否懷孕？ / If female, currently pregnant?</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="pregnant" value="Yes" data-field="pregnant"> 是，懷孕週數 / Yes, Weeks:</label>
+            <input type="text" class="w-xs" data-field="preg_weeks"> 週(wks)，
+            <span>預產期 / EDD:</span>
+            <input type="text" class="w-xs" data-field="edd_y"> 年(Y) /
+            <input type="text" class="w-xs" data-field="edd_m"> 月(M) /
+            <input type="text" class="w-xs" data-field="edd_d"> 日(D)，
+            <span>產檢醫院 / Prenatal hospital:</span>
+            <input type="text" class="w-md" data-field="prenatal_hospital">
+          </div>
+          <label class="choice-label"><input type="radio" name="pregnant" value="No" data-field="pregnant"> 否 No</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HISTORY OF PRESENT ILLNESS -->
+    <section id="sec-symptoms" class="section-card">
+      <h2 class="section-title">🤒 發病史 / History of Present Illness (Symptom History)</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">症狀 / Symptom</th>
+              <th class="center" style="width:6%;">有<br>Yes</th>
+              <th class="center" style="width:6%;">無<br>No</th>
+              <th class="center" style="width:8%;">不知<br>Unk.</th>
+              <th style="width:15%;">發生日期<br>Onset Date</th>
+              <th style="width:45%;">補充 / Additional Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>發燒 / Fever</strong></td>
+              <td class="center"><input type="radio" name="sym_fever" value="Yes" data-field="sym_fever"></td>
+              <td class="center"><input type="radio" name="sym_fever" value="No" data-field="sym_fever"></td>
+              <td class="center"><input type="radio" name="sym_fever" value="Unknown" data-field="sym_fever"></td>
+              <td><input type="text" class="w-sm" data-field="sym_fever_date" placeholder="YYYY-MM-DD"></td>
+              <td>最高 / Max temp: <input type="text" class="w-sm" data-field="sym_fever_max_temp"> ℃</td>
+            </tr>
+            <tr>
+              <td><strong>肺膿瘍 / Lung abscess</strong></td>
+              <td class="center"><input type="radio" name="sym_lung_abscess" value="Yes" data-field="sym_lung_abscess"></td>
+              <td class="center"><input type="radio" name="sym_lung_abscess" value="No" data-field="sym_lung_abscess"></td>
+              <td class="center"><input type="radio" name="sym_lung_abscess" value="Unknown" data-field="sym_lung_abscess"></td>
+              <td><input type="text" class="w-sm" data-field="sym_lung_abscess_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_lung_abscess_note"></td>
+            </tr>
+            <tr>
+              <td><strong>咳嗽 / Cough</strong></td>
+              <td class="center"><input type="radio" name="sym_cough" value="Yes" data-field="sym_cough"></td>
+              <td class="center"><input type="radio" name="sym_cough" value="No" data-field="sym_cough"></td>
+              <td class="center"><input type="radio" name="sym_cough" value="Unknown" data-field="sym_cough"></td>
+              <td><input type="text" class="w-sm" data-field="sym_cough_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_cough_note"></td>
+            </tr>
+            <tr>
+              <td><strong>頭痛 / Headache</strong></td>
+              <td class="center"><input type="radio" name="sym_headache" value="Yes" data-field="sym_headache"></td>
+              <td class="center"><input type="radio" name="sym_headache" value="No" data-field="sym_headache"></td>
+              <td class="center"><input type="radio" name="sym_headache" value="Unknown" data-field="sym_headache"></td>
+              <td><input type="text" class="w-sm" data-field="sym_headache_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_headache_note"></td>
+            </tr>
+            <tr>
+              <td><strong>腹痛 / Abdominal pain</strong></td>
+              <td class="center"><input type="radio" name="sym_abd_pain" value="Yes" data-field="sym_abd_pain"></td>
+              <td class="center"><input type="radio" name="sym_abd_pain" value="No" data-field="sym_abd_pain"></td>
+              <td class="center"><input type="radio" name="sym_abd_pain" value="Unknown" data-field="sym_abd_pain"></td>
+              <td><input type="text" class="w-sm" data-field="sym_abd_pain_date" placeholder="YYYY-MM-DD"></td>
+              <td>
+                <div style="margin-bottom:6px;">
+                  <strong>腹痛部位 / Location:</strong>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_loc_epi"> 上腹痛 Epigastric</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_loc_lower"> 下腹痛 Lower</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_loc_left"> 左腹痛 Left</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_loc_right"> 右腹痛 Right</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_loc_gen"> 整個腹部都痛 Generalized</label>
+                </div>
+                <div>
+                  <strong>腹痛型態 / Type:</strong>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_type_cramps"> 腹部絞痛 (cramps)</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_type_colic"> 腹部陣痛 (colic)</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_type_tend"> 腹觸痛 (tenderness)</label>
+                  <label class="choice-label"><input type="checkbox" data-field="abd_type_reflex"> 反射痛 (reflex pain)</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>便秘 / Constipation</strong></td>
+              <td class="center"><input type="radio" name="sym_constipation" value="Yes" data-field="sym_constipation"></td>
+              <td class="center"><input type="radio" name="sym_constipation" value="No" data-field="sym_constipation"></td>
+              <td class="center"><input type="radio" name="sym_constipation" value="Unknown" data-field="sym_constipation"></td>
+              <td><input type="text" class="w-sm" data-field="sym_constipation_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_constipation_note"></td>
+            </tr>
+            <tr>
+              <td><strong>想拉拉不出來 (裡急後重) / Tenesmus</strong></td>
+              <td class="center"><input type="radio" name="sym_tenesmus" value="Yes" data-field="sym_tenesmus"></td>
+              <td class="center"><input type="radio" name="sym_tenesmus" value="No" data-field="sym_tenesmus"></td>
+              <td class="center"><input type="radio" name="sym_tenesmus" value="Unknown" data-field="sym_tenesmus"></td>
+              <td><input type="text" class="w-sm" data-field="sym_tenesmus_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_tenesmus_note"></td>
+            </tr>
+            <tr>
+              <td><strong>腹瀉 / Diarrhea</strong></td>
+              <td class="center"><input type="radio" name="sym_diarrhea" value="Yes" data-field="sym_diarrhea"></td>
+              <td class="center"><input type="radio" name="sym_diarrhea" value="No" data-field="sym_diarrhea"></td>
+              <td class="center"><input type="radio" name="sym_diarrhea" value="Unknown" data-field="sym_diarrhea"></td>
+              <td><input type="text" class="w-sm" data-field="sym_diarrhea_date" placeholder="YYYY-MM-DD"></td>
+              <td>
+                <div style="margin-bottom:4px;">次數 / Freq: <input type="text" class="w-xs" data-field="diarrhea_freq"> 次/天 (每日兩次以上 / &gt;2 times/day)</div>
+                <div>
+                  *48小時內是否曾服用軟便劑？ / Stool softeners in past 48h?
+                  <label class="choice-label"><input type="radio" name="stool_softener_48h" value="No" data-field="stool_softener_48h"> 否 No</label>
+                  <label class="choice-label"><input type="radio" name="stool_softener_48h" value="Yes" data-field="stool_softener_48h"> 是 Yes</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>水樣便 / Watery stool</strong></td>
+              <td class="center"><input type="radio" name="sym_watery_stool" value="Yes" data-field="sym_watery_stool"></td>
+              <td class="center"><input type="radio" name="sym_watery_stool" value="No" data-field="sym_watery_stool"></td>
+              <td class="center"><input type="radio" name="sym_watery_stool" value="Unknown" data-field="sym_watery_stool"></td>
+              <td><input type="text" class="w-sm" data-field="sym_watery_stool_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_watery_stool_note"></td>
+            </tr>
+            <tr>
+              <td><strong>軟便 / Soft stool</strong></td>
+              <td class="center"><input type="radio" name="sym_soft_stool" value="Yes" data-field="sym_soft_stool"></td>
+              <td class="center"><input type="radio" name="sym_soft_stool" value="No" data-field="sym_soft_stool"></td>
+              <td class="center"><input type="radio" name="sym_soft_stool" value="Unknown" data-field="sym_soft_stool"></td>
+              <td><input type="text" class="w-sm" data-field="sym_soft_stool_date" placeholder="YYYY-MM-DD"></td>
+              <td>次數 / Freq: <input type="text" class="w-xs" data-field="soft_stool_freq"> 次/天 (每日兩次以上 / &gt;2 times/day)</td>
+            </tr>
+            <tr>
+              <td><strong>血便 / Bloody stool</strong></td>
+              <td class="center"><input type="radio" name="sym_bloody_stool" value="Yes" data-field="sym_bloody_stool"></td>
+              <td class="center"><input type="radio" name="sym_bloody_stool" value="No" data-field="sym_bloody_stool"></td>
+              <td class="center"><input type="radio" name="sym_bloody_stool" value="Unknown" data-field="sym_bloody_stool"></td>
+              <td><input type="text" class="w-sm" data-field="sym_bloody_stool_date" placeholder="YYYY-MM-DD"></td>
+              <td>次數 / Freq: <input type="text" class="w-xs" data-field="bloody_stool_freq"> 次/天 (每日兩次以上 / &gt;2 times/day)</td>
+            </tr>
+            <tr>
+              <td><strong>黏液便 / Mucoid stool</strong></td>
+              <td class="center"><input type="radio" name="sym_mucoid_stool" value="Yes" data-field="sym_mucoid_stool"></td>
+              <td class="center"><input type="radio" name="sym_mucoid_stool" value="No" data-field="sym_mucoid_stool"></td>
+              <td class="center"><input type="radio" name="sym_mucoid_stool" value="Unknown" data-field="sym_mucoid_stool"></td>
+              <td><input type="text" class="w-sm" data-field="sym_mucoid_stool_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_mucoid_stool_note"></td>
+            </tr>
+            <tr>
+              <td><strong>嘔吐 / Vomiting</strong></td>
+              <td class="center"><input type="radio" name="sym_vomiting" value="Yes" data-field="sym_vomiting"></td>
+              <td class="center"><input type="radio" name="sym_vomiting" value="No" data-field="sym_vomiting"></td>
+              <td class="center"><input type="radio" name="sym_vomiting" value="Unknown" data-field="sym_vomiting"></td>
+              <td><input type="text" class="w-sm" data-field="sym_vomiting_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_vomiting_note"></td>
+            </tr>
+            <tr>
+              <td><strong>肝膿瘍 / Liver abscess</strong></td>
+              <td class="center"><input type="radio" name="sym_liver_abscess" value="Yes" data-field="sym_liver_abscess"></td>
+              <td class="center"><input type="radio" name="sym_liver_abscess" value="No" data-field="sym_liver_abscess"></td>
+              <td class="center"><input type="radio" name="sym_liver_abscess" value="Unknown" data-field="sym_liver_abscess"></td>
+              <td><input type="text" class="w-sm" data-field="sym_liver_abscess_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_liver_abscess_note"></td>
+            </tr>
+            <tr>
+              <td><strong>皮膚紅疹 / Skin rash</strong></td>
+              <td class="center"><input type="radio" name="sym_skin_rash" value="Yes" data-field="sym_skin_rash"></td>
+              <td class="center"><input type="radio" name="sym_skin_rash" value="No" data-field="sym_skin_rash"></td>
+              <td class="center"><input type="radio" name="sym_skin_rash" value="Unknown" data-field="sym_skin_rash"></td>
+              <td><input type="text" class="w-sm" data-field="sym_skin_rash_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_skin_rash_note"></td>
+            </tr>
+            <tr>
+              <td><strong>黃疸 / Jaundice</strong></td>
+              <td class="center"><input type="radio" name="sym_jaundice" value="Yes" data-field="sym_jaundice"></td>
+              <td class="center"><input type="radio" name="sym_jaundice" value="No" data-field="sym_jaundice"></td>
+              <td class="center"><input type="radio" name="sym_jaundice" value="Unknown" data-field="sym_jaundice"></td>
+              <td><input type="text" class="w-sm" data-field="sym_jaundice_date" placeholder="YYYY-MM-DD"></td>
+              <td><input type="text" class="w-full" data-field="sym_jaundice_note"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. VACCINATION HISTORY -->
+    <section id="sec-vaccine" class="section-card">
+      <h2 class="section-title">💉 疫苗接種史 (A型肝炎適用) / Vaccination History (Hepatitis A)</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:12%;">劑次<br>Dose</th>
+              <th class="center" style="width:7%;">未知<br>Unk.</th>
+              <th class="center" style="width:6%;">無<br>No</th>
+              <th class="center" style="width:6%;">有<br>Yes</th>
+              <th style="width:14%;">疫苗種類(HAV)<br>Vaccine Type</th>
+              <th style="width:14%;">接種日期<br>Date Administered</th>
+              <th style="width:13%;">廠牌<br>Brand</th>
+              <th style="width:12%;">批號<br>Lot No.</th>
+              <th style="width:16%;">資料來源<br>Source (NIIS, etc.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第1劑 / 1st Dose</strong></td>
+              <td class="center"><input type="radio" name="hav_dose1" value="Unknown" data-field="hav_dose1"></td>
+              <td class="center"><input type="radio" name="hav_dose1" value="No" data-field="hav_dose1"></td>
+              <td class="center"><input type="radio" name="hav_dose1" value="Yes" data-field="hav_dose1"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d1_type"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d1_date"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d1_brand"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d1_lot"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d1_source"></td>
+            </tr>
+            <tr>
+              <td><strong>第2劑 / 2nd Dose</strong></td>
+              <td class="center"><input type="radio" name="hav_dose2" value="Unknown" data-field="hav_dose2"></td>
+              <td class="center"><input type="radio" name="hav_dose2" value="No" data-field="hav_dose2"></td>
+              <td class="center"><input type="radio" name="hav_dose2" value="Yes" data-field="hav_dose2"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d2_type"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d2_date"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d2_brand"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d2_lot"></td>
+              <td><input type="text" class="w-sm" data-field="hav_d2_source"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. PRIMARY DRINKING WATER SOURCE -->
+    <section id="sec-water" class="section-card">
+      <h2 class="section-title">💧 主要飲水來源 / Primary Drinking Water Source</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2" style="width:14%;">地點<br>Location</th>
+              <th colspan="4" class="center">飲水種類 / Type of Water</th>
+              <th colspan="2" class="center">是否煮沸 / Boiled?</th>
+            </tr>
+            <tr>
+              <th class="center">自來水<br>Tap Water</th>
+              <th class="center">過濾水<br>Filtered Water</th>
+              <th class="center">包裝水（如蒸餾水、礦泉水等）<br>Bottled Water</th>
+              <th class="center">其他天然水體（如地下水、井水、山泉水、溪河水等）<br>Natural Water</th>
+              <th class="center" style="width:9%;">是<br>Yes</th>
+              <th class="center" style="width:9%;">否<br>No</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>住家 / Home</strong></td>
+              <td class="center"><input type="checkbox" data-field="water_home_tap"></td>
+              <td class="center"><input type="checkbox" data-field="water_home_filtered"></td>
+              <td class="center"><input type="checkbox" data-field="water_home_bottled"></td>
+              <td class="center"><input type="checkbox" data-field="water_home_natural"></td>
+              <td class="center"><input type="radio" name="water_home_boiled" value="Yes" data-field="water_home_boiled"></td>
+              <td class="center"><input type="radio" name="water_home_boiled" value="No" data-field="water_home_boiled"></td>
+            </tr>
+            <tr>
+              <td><strong>學校 / School</strong></td>
+              <td class="center"><input type="checkbox" data-field="water_school_tap"></td>
+              <td class="center"><input type="checkbox" data-field="water_school_filtered"></td>
+              <td class="center"><input type="checkbox" data-field="water_school_bottled"></td>
+              <td class="center"><input type="checkbox" data-field="water_school_natural"></td>
+              <td class="center"><input type="radio" name="water_school_boiled" value="Yes" data-field="water_school_boiled"></td>
+              <td class="center"><input type="radio" name="water_school_boiled" value="No" data-field="water_school_boiled"></td>
+            </tr>
+            <tr>
+              <td><strong>工作地 / Workplace</strong></td>
+              <td class="center"><input type="checkbox" data-field="water_work_tap"></td>
+              <td class="center"><input type="checkbox" data-field="water_work_filtered"></td>
+              <td class="center"><input type="checkbox" data-field="water_work_bottled"></td>
+              <td class="center"><input type="checkbox" data-field="water_work_natural"></td>
+              <td class="center"><input type="radio" name="water_work_boiled" value="Yes" data-field="water_work_boiled"></td>
+              <td class="center"><input type="radio" name="water_work_boiled" value="No" data-field="water_work_boiled"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. DIETARY HISTORY -->
+    <section id="sec-diet" class="section-card">
+      <h2 class="section-title">🍽️ 飲食習慣 / Dietary History</h2>
+
+      <div class="table-wrap">
+        <table id="dietTable">
+          <thead>
+            <tr>
+              <th style="width:12%;">飲食時間<br>Date/Time</th>
+              <th style="width:11%;">餐別<br>Meal</th>
+              <th style="width:13%;">食用不尋常或可能受污染之風險飲食<br>High-risk food?</th>
+              <th style="width:19%;">用餐場所類別<br>Dining Venue Category</th>
+              <th style="width:14%;">用餐地點或供應商名稱<br>Venue / Supplier</th>
+              <th style="width:31%;">風險飲食物名稱<br>High-Risk Food/Drink</th>
+            </tr>
+          </thead>
+          <tbody id="dietTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer-actions">
+        <button type="button" class="btn btn-draft" id="btnAddDietRow">➕ 新增飲食紀錄列 / Add Dietary Row</button>
+      </div>
+    </section>
+
+    <!-- 6. CHRONIC DISEASES -->
+    <section id="sec-chronic" class="section-card">
+      <h2 class="section-title">🏥 慢性疾病史及相關危險因子 / History of Chronic Diseases & Risk Factors</h2>
+
+      <div class="field-row">
+        <label class="choice-label"><input type="checkbox" data-field="chronic_none"> 無 None</label>
+        <label class="choice-label"><input type="checkbox" data-field="chronic_yes"> 有 Yes:</label>
+      </div>
+
+      <div class="chronic-grid">
+        <label class="choice-label"><input type="checkbox" data-field="chr_mental"> 精神疾病 / Mental illness</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_neuro"> 神經肌肉疾病 / Neuromuscular disease</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_diabetes"> 糖尿病 / Diabetes mellitus</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_metabolic"> 代謝性疾病(如高血脂，糖尿病除外) / Metabolic disease</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_asthma"> 氣喘 / Asthma</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_lung"> 慢性肺疾(如支氣管擴張、COPD，氣喘除外) / Chronic lung disease</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_cvd"> 心血管疾病(高血壓除外) / Cardiovascular disease</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_liver"> 肝臟疾病(如肝炎、肝硬化等) / Liver disease</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_kidney"> 腎臟疾病(慢性腎功能不全、透析等) / Kidney disease</label>
+        <label class="choice-label"><input type="checkbox" data-field="chr_cancer"> 仍在治療中或未治癒之癌症 / Active/uncured cancer</label>
+        <div class="field-group">
+          <label class="choice-label"><input type="checkbox" data-field="chr_immuno"> 免疫低下狀態，說明 / Immunocompromised:</label>
+          <input type="text" class="w-sm" data-field="chr_immuno_spec">
+        </div>
+        <label class="choice-label"><input type="checkbox" data-field="chr_obesity"> 肥胖 (BMI ≧ 30) / Obesity</label>
+        <div class="field-group" style="grid-column:1 / -1;">
+          <label class="choice-label"><input type="checkbox" data-field="chr_other"> 其他，說明 / Other, specify:</label>
+          <input type="text" class="w-lg" data-field="chr_other_spec">
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CAREGIVING CONDITIONS -->
+    <section id="sec-caregiving" class="section-card">
+      <h2 class="section-title">👶 照顧情形 / Caregiving Conditions</h2>
+
+      <div class="field-row">
+        <span class="field-label">1、進食方式？ / Method of feeding:</span>
+        <input type="text" class="w-lg" data-field="care_feeding_method">
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">2、照顧者餵食時有無咀嚼？ / Does caregiver pre-chew food?</span>
+        <label class="choice-label"><input type="radio" name="care_prechew" value="No" data-field="care_prechew"> 無 No</label>
+        <label class="choice-label"><input type="radio" name="care_prechew" value="Yes" data-field="care_prechew"> 有 Yes</label>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">3、有無包尿布？ / Wears diapers?</span>
+        <div>
+          <label class="choice-label"><input type="radio" name="care_diapers" value="No" data-field="care_diapers"> 無 No</label>
+          <label class="choice-label"><input type="radio" name="care_diapers" value="Yes" data-field="care_diapers"> 有 Yes</label>
+          <div class="indent-box">
+            <div class="field-group">
+              <span>A. 尿布種類？ / Type of diaper:</span>
+              <input type="text" class="w-md" data-field="diaper_type">
+            </div>
+            <div class="field-group">
+              <span>B. 更換尿布的處理方式 / Disposal method:</span>
+              <input type="text" class="w-md" data-field="diaper_disposal">
+            </div>
+            <div class="field-group">
+              <span>C. 更換尿布後，自己有無洗手？ / Caregiver washed hands?</span>
+              <label class="choice-label"><input type="radio" name="diaper_wash_cg" value="No" data-field="diaper_wash_cg"> 無 No</label>
+              <label class="choice-label"><input type="radio" name="diaper_wash_cg" value="Yes" data-field="diaper_wash_cg"> 有 Yes</label>
+            </div>
+            <div class="field-group">
+              <span>D. 有無幫幼兒洗手？ / Child's hands washed?</span>
+              <label class="choice-label"><input type="radio" name="diaper_wash_child" value="No" data-field="diaper_wash_child"> 無 No</label>
+              <label class="choice-label"><input type="radio" name="diaper_wash_child" value="Yes" data-field="diaper_wash_child"> 有 Yes</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">4、平日是否有以下習慣？ / Daily habits:</span>
+        <label class="choice-label"><input type="checkbox" data-field="habit_none"> 都沒有 None</label>
+        <label class="choice-label"><input type="checkbox" data-field="habit_biting"> 咬東西 Biting objects</label>
+        <label class="choice-label"><input type="checkbox" data-field="habit_licking"> 舔東西 Licking objects</label>
+        <label class="choice-label"><input type="checkbox" data-field="habit_nose"> 挖鼻孔 Picking nose</label>
+        <label class="choice-label"><input type="checkbox" data-field="habit_buttocks"> 抓屁股 Scratching buttocks</label>
+        <div class="field-group">
+          <label class="choice-label"><input type="checkbox" data-field="habit_other"> 其他 / Other:</label>
+          <input type="text" class="w-sm" data-field="habit_other_spec">
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LIVING ENVIRONMENT -->
+    <section id="sec-environment" class="section-card">
+      <h2 class="section-title">🏡 生活環境 / Living Environment</h2>
+
+      <div class="field-row">
+        <span class="field-label">1、家中污水排放方式？ / Household wastewater discharge:</span>
+        <label class="choice-label"><input type="radio" name="env_wastewater" value="Sanitary sewer" data-field="env_wastewater"> 污水下水道 Sanitary sewer</label>
+        <label class="choice-label"><input type="radio" name="env_wastewater" value="Directly into drainage ditch" data-field="env_wastewater"> 直接流到排水溝 Drainage ditch</label>
+        <span class="field-label">有無加蓋？ / Covered?</span>
+        <label class="choice-label"><input type="radio" name="env_wastewater_covered" value="No" data-field="env_wastewater_covered"> 無 No</label>
+        <label class="choice-label"><input type="radio" name="env_wastewater_covered" value="Yes" data-field="env_wastewater_covered"> 有 Yes</label>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">2、從發病日往前算最大潛伏期內是否淹水？ / Flooding within incubation period?</span>
+        <label class="choice-label"><input type="radio" name="env_flooding" value="No" data-field="env_flooding"> 否 No</label>
+        <label class="choice-label"><input type="radio" name="env_flooding" value="Yes" data-field="env_flooding"> 是，範圍 / Yes, area:</label>
+        <input type="text" class="w-md" data-field="env_flooding_area">
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">3、廁所？ / Toilet facility:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="env_toilet" value="No" data-field="env_toilet"> 無 (病人排泄物倒在何處？ / No, excrement disposal:</label>
+            <input type="text" class="w-md" data-field="env_excrement_disposal">)
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="env_toilet" value="Yes" data-field="env_toilet"> 有 Yes (</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_private"> 自用 Private</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_shared"> 共用 Shared among</label>
+            <input type="text" class="w-xs" data-field="toilet_shared_households"> 戶共用/households)
+          </div>
+          <div class="field-group">
+            <strong>型式 / Type:</strong>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_flush_septic"> 沖水式(有化糞池) Flush w/ septic</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_pour_no_septic"> 出糞式(無化糞池) Pour-flush w/o septic</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_pit"> 簡陋糞坑式(無沖水設備) Pit latrine (</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_pit_uncovered"> 無蓋 Uncovered</label>
+            <label class="choice-label"><input type="checkbox" data-field="toilet_pit_covered"> 有蓋 Covered)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">4、住處內外有無蒼蠅分佈？ / Presence of flies?</span>
+        <label class="choice-label"><input type="radio" name="env_flies" value="No" data-field="env_flies"> 無 No</label>
+        <label class="choice-label"><input type="radio" name="env_flies" value="Yes" data-field="env_flies"> 有 Yes</label>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">5、住處四周有無種菜？ / Vegetable garden around residence?</span>
+        <label class="choice-label"><input type="radio" name="env_garden" value="No" data-field="env_garden"> 無 No</label>
+        <label class="choice-label"><input type="radio" name="env_garden" value="Yes" data-field="env_garden"> 有 Yes</label>
+        <span class="field-label">肥料來源 / Fertilizer:</span>
+        <label class="choice-label"><input type="checkbox" data-field="fert_chemical"> 化肥 Chemical</label>
+        <label class="choice-label"><input type="checkbox" data-field="fert_organic"> 有機肥 Organic</label>
+        <label class="choice-label"><input type="checkbox" data-field="fert_nightsoil"> 尿糞 Night soil</label>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">6、家裡(或社區)地下有無蓄水池？ / Underground water storage tank?</span>
+        <label class="choice-label"><input type="radio" name="env_ug_tank" value="No" data-field="env_ug_tank"> 無 No</label>
+        <label class="choice-label"><input type="radio" name="env_ug_tank" value="Yes" data-field="env_ug_tank"> 有 Yes</label>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">7、初步水質觀察 / Preliminary water quality observation:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <span>水質觀察地 / Location:</span>
+            <input type="text" class="w-md" data-field="wq_location">
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="wq_turbid"> 水質污濁 Turbid</label>
+            <label class="choice-label"><input type="checkbox" data-field="wq_clear"> 清澈 Clear</label>
+            <label class="choice-label"><input type="checkbox" data-field="wq_algae"> 儲水設備已有青苔 Algae</label>
+            <label class="choice-label"><input type="checkbox" data-field="wq_foreign"> 有外物(昆蟲、雜物)污染 Foreign matter</label>
+            <label class="choice-label"><input type="checkbox" data-field="wq_filter"> 過濾設備 Filtration</label>
+            <label class="choice-label"><input type="checkbox" data-field="wq_other"> 其他 / Other:</label>
+            <input type="text" class="w-sm" data-field="wq_other_spec">
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">8、水源或儲水池(自來水除外)與廁所之距離？ / Distance between water source & toilet:</span>
+        <span>所在地 / Location:</span>
+        <input type="text" class="w-md" data-field="dist_wt_loc">
+        <span>距離 / Distance:</span>
+        <input type="text" class="w-xs" data-field="dist_wt_m"> 公尺 (m)
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">9、煮食區與廁所水源線路相隔？ / Separation of cooking area & toilet pipes:</span>
+        <span>所在地 / Location:</span>
+        <input type="text" class="w-sm" data-field="dist_ct_loc">
+        <span>距離 / Distance:</span>
+        <input type="text" class="w-xs" data-field="dist_ct_m"> 公尺 (m)
+        <span class="field-label">有無錯接(含管線滲透污染)可能？ / Cross-connection?</span>
+        <label class="choice-label"><input type="radio" name="env_cross_conn" value="No" data-field="env_cross_conn"> 無 No</label>
+        <label class="choice-label"><input type="radio" name="env_cross_conn" value="Yes" data-field="env_cross_conn"> 有 Yes</label>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">10、最大潛伏期內住家(或社區)是否停水？ / Water outage within incubation period?</span>
+        <div>
+          <label class="choice-label"><input type="radio" name="env_outage" value="No" data-field="env_outage"> 無 No</label>
+          <label class="choice-label"><input type="radio" name="env_outage" value="Yes" data-field="env_outage"> 有 Yes</label>
+
+          <div class="indent-box">
+            <div class="field-group">
+              <span>A. 停水期間是否有替代水源 / Alternative source:</span>
+              <label class="choice-label"><input type="radio" name="outage_alt" value="No" data-field="outage_alt"> 無 No</label>
+              <label class="choice-label"><input type="radio" name="outage_alt" value="Yes" data-field="outage_alt"> 有，說明 / Yes:</label>
+              <input type="text" class="w-md" data-field="outage_alt_spec">
+            </div>
+            <div class="field-group">
+              <span>B. 恢復供水後水是否有異味 / Unusual odor:</span>
+              <label class="choice-label"><input type="radio" name="outage_odor" value="No" data-field="outage_odor"> 無 No</label>
+              <label class="choice-label"><input type="radio" name="outage_odor" value="Yes" data-field="outage_odor"> 有，說明 / Yes:</label>
+              <input type="text" class="w-md" data-field="outage_odor_spec">
+            </div>
+            <div class="field-group">
+              <span>C. 恢復供水後水的顏色 / Color of water:</span>
+              <label class="choice-label"><input type="checkbox" data-field="outage_col_colorless"> 無色 Colorless</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_col_yellow"> 黃色 Yellow</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_col_brown"> 棕色 Brown</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_col_other"> 其他 / Other:</label>
+              <input type="text" class="w-sm" data-field="outage_col_spec">
+            </div>
+            <div class="field-group">
+              <span>D. 恢復供水後有無使用家裡的水刷牙、漱口 / Brush teeth/rinse:</span>
+              <label class="choice-label"><input type="radio" name="outage_teeth" value="No" data-field="outage_teeth"> 無 No</label>
+              <label class="choice-label"><input type="radio" name="outage_teeth" value="Yes" data-field="outage_teeth"> 有 Yes</label>
+            </div>
+            <div class="field-group">
+              <span>E. 恢復供水後有無使用家裡的水洗臉 / Wash face:</span>
+              <label class="choice-label"><input type="radio" name="outage_face" value="No" data-field="outage_face"> 無 No</label>
+              <label class="choice-label"><input type="radio" name="outage_face" value="Yes" data-field="outage_face"> 有 Yes</label>
+            </div>
+            <div class="field-group">
+              <span>F. 恢復供水後喝的水是否煮沸再飲用 / Boiled before drinking:</span>
+              <label class="choice-label"><input type="radio" name="outage_boiled" value="No" data-field="outage_boiled"> 無 No</label>
+              <label class="choice-label"><input type="radio" name="outage_boiled" value="Yes" data-field="outage_boiled"> 有 Yes</label>
+            </div>
+            <div class="field-group">
+              <span>G. 恢復供水後喝的水是(可複選) / Drinking water source:</span>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_boiled"> 煮沸 Boiled</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_dispenser"> 開飲機 Dispenser</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_mineral"> 礦泉水 Mineral</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_distilled"> 蒸餾水 Distilled</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_ro"> 逆滲透的水(RO)</label>
+              <label class="choice-label"><input type="checkbox" data-field="outage_src_other"> 其他 / Other:</label>
+              <input type="text" class="w-sm" data-field="outage_src_spec">
+            </div>
+            <div class="field-group">
+              <span>H. 有發病症狀時是否仍使用家中的水 / Used home water while symptomatic:</span>
+              <label class="choice-label"><input type="radio" name="outage_sym_water" value="No" data-field="outage_sym_water"> 無 No</label>
+              <label class="choice-label"><input type="radio" name="outage_sym_water" value="Yes" data-field="outage_sym_water"> 有 Yes</label>
+            </div>
+            <div class="field-group">
+              <span>I. 停水期間每天吃飯 / Daily meals during outage:</span>
+              <label class="choice-label"><input type="checkbox" data-field="outage_meal_home"> 在家裡，約 / At home</label>
+              <input type="text" class="w-xs" data-field="outage_meal_home_n"> 次(times)
+              <label class="choice-label"><input type="checkbox" data-field="outage_meal_out"> 外食，約 / Eating out</label>
+              <input type="text" class="w-xs" data-field="outage_meal_out_n"> 次(times)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. HYGIENE HABITS -->
+    <section id="sec-hygiene" class="section-card">
+      <h2 class="section-title">🧼 衛生習慣 / Hygiene Habits</h2>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">1、上完廁所後洗手的頻率(含使用乾洗手)？ / Handwashing after toilet:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="hyg_toilet_freq" value="Always" data-field="hyg_toilet_freq"> 每次一定洗手 Always</label>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_freq" value="Often (>75%)" data-field="hyg_toilet_freq"> 常常洗手(&gt;75%) Often</label>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_freq" value="Sometimes (>33%)" data-field="hyg_toilet_freq"> 有時有洗(&gt;33%) Sometimes</label>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_freq" value="Rarely" data-field="hyg_toilet_freq"> 很少洗 Rarely</label>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_freq" value="Never" data-field="hyg_toilet_freq"> 從不洗 Never</label>
+          </div>
+          <div class="field-group">
+            <strong>若有，有沒有使用肥皂洗手 / Use soap?</strong>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_soap" value="No" data-field="hyg_toilet_soap"> 無 No</label>
+            <label class="choice-label"><input type="radio" name="hyg_toilet_soap" value="Yes" data-field="hyg_toilet_soap"> 有 Yes (</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_toilet_soap_freq"> 經常 Frequently</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_toilet_soap_occ"> 偶爾 Occasionally</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_toilet_soap_rare"> 很少 Rarely)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">2、每次吃飯前洗手的頻率(含乾洗手)？ / Handwashing before meals:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="hyg_meal_freq" value="Always" data-field="hyg_meal_freq"> 每次一定洗手 Always</label>
+            <label class="choice-label"><input type="radio" name="hyg_meal_freq" value="Often (>=2 of 3)" data-field="hyg_meal_freq"> 常常洗手(三餐至少兩餐) Often</label>
+            <label class="choice-label"><input type="radio" name="hyg_meal_freq" value="Sometimes (2 of 3)" data-field="hyg_meal_freq"> 有時有洗(三餐固定兩餐) Sometimes</label>
+            <label class="choice-label"><input type="radio" name="hyg_meal_freq" value="Rarely" data-field="hyg_meal_freq"> 很少洗 Rarely</label>
+            <label class="choice-label"><input type="radio" name="hyg_meal_freq" value="Never" data-field="hyg_meal_freq"> 從不洗 Never</label>
+          </div>
+          <div class="field-group">
+            <strong>若有，有沒有使用肥皂洗手 / Use soap?</strong>
+            <label class="choice-label"><input type="radio" name="hyg_meal_soap" value="No" data-field="hyg_meal_soap"> 無 No</label>
+            <label class="choice-label"><input type="radio" name="hyg_meal_soap" value="Yes" data-field="hyg_meal_soap"> 有 Yes (</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_meal_soap_freq"> 經常 Frequently</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_meal_soap_occ"> 偶爾 Occasionally</label>
+            <label class="choice-label"><input type="checkbox" data-field="hyg_meal_soap_rare"> 很少 Rarely)</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. HIGH-RISK BEHAVIORS -->
+    <section id="sec-risk" class="section-card">
+      <h2 class="section-title">⚠️ 危險行為 / High-Risk Behaviors</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:34%;">危險行為 / Risk Behavior</th>
+              <th class="center" style="width:5%;">是<br>Yes</th>
+              <th class="center" style="width:5%;">否<br>No</th>
+              <th style="width:12%;">日期<br>Date</th>
+              <th style="width:14%;">接觸人員<br>Contact Person</th>
+              <th style="width:14%;">接觸地點<br>Location</th>
+              <th style="width:16%;">說明<br>Description</th>
+            </tr>
+          </thead>
+          <tbody id="riskTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11. MEDICAL CARE RECORDS -->
+    <section id="sec-medical" class="section-card">
+      <h2 class="section-title">🏥 就醫紀錄 / Medical Care Records</h2>
+
+      <div class="field-row">
+        <span class="field-label">1、是否曾經就醫？ / Sought medical attention?</span>
+        <label class="choice-label"><input type="radio" name="med_sought" value="No" data-field="med_sought"> 否 No</label>
+        <label class="choice-label"><input type="radio" name="med_sought" value="Yes" data-field="med_sought"> 是 Yes</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">就醫日期 / Date of Visit</th>
+              <th style="width:28%;">就醫機構 / Medical Institution</th>
+              <th style="width:24%;">就診科別 / Department</th>
+              <th style="width:28%;">診斷 / Diagnosis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" class="w-md" data-field="med_v1_date"></td>
+              <td><input type="text" class="w-full" data-field="med_v1_inst"></td>
+              <td><input type="text" class="w-full" data-field="med_v1_dept"></td>
+              <td><input type="text" class="w-full" data-field="med_v1_diag"></td>
+            </tr>
+            <tr>
+              <td><input type="text" class="w-md" data-field="med_v2_date"></td>
+              <td><input type="text" class="w-full" data-field="med_v2_inst"></td>
+              <td><input type="text" class="w-full" data-field="med_v2_dept"></td>
+              <td><input type="text" class="w-full" data-field="med_v2_diag"></td>
+            </tr>
+            <tr>
+              <td><input type="text" class="w-md" data-field="med_v3_date"></td>
+              <td><input type="text" class="w-full" data-field="med_v3_inst"></td>
+              <td><input type="text" class="w-full" data-field="med_v3_dept"></td>
+              <td><input type="text" class="w-full" data-field="med_v3_diag"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">2、是否曾經自行服藥？ / Self-medicated?</span>
+        <label class="choice-label"><input type="radio" name="med_self" value="No" data-field="med_self"> 否 No</label>
+        <label class="choice-label"><input type="radio" name="med_self" value="Yes" data-field="med_self"> 是 Yes</label>
+        <span>請述明藥名 / Medication:</span>
+        <input type="text" class="w-md" data-field="med_self_name">
+        <span>服用次數 / Frequency:</span>
+        <input type="text" class="w-sm" data-field="med_self_freq">
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">3、是否為外勞體檢？ / Foreign worker health exam?</span>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div>
+            <label class="choice-label"><input type="radio" name="med_fw_exam" value="No" data-field="med_fw_exam"> 否 No</label>
+            <label class="choice-label"><input type="radio" name="med_fw_exam" value="Yes" data-field="med_fw_exam"> 是 Yes</label>
+          </div>
+          <div class="field-group">
+            <strong>體檢期程 / Schedule:</strong>
+            <label class="choice-label"><input type="checkbox" data-field="fw_3d"> 入境3日內 (&le;3 days)</label>
+            <label class="choice-label"><input type="checkbox" data-field="fw_6m"> 入國後滿6個月 (6 mos)</label>
+            <label class="choice-label"><input type="checkbox" data-field="fw_18m"> 入國後滿18個月 (18 mos)</label>
+            <label class="choice-label"><input type="checkbox" data-field="fw_30m"> 入國後滿30個月 (30 mos)</label>
+            <label class="choice-label"><input type="checkbox" data-field="fw_not"> 非外勞體檢 (N/A)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">4、是否曾接受HIV抗體檢查？ / Ever tested for HIV?</span>
+        <label class="choice-label"><input type="radio" name="med_hiv" value="No" data-field="med_hiv"> 否 No</label>
+        <label class="choice-label"><input type="radio" name="med_hiv" value="Yes" data-field="med_hiv"> 是 Yes</label>
+        <strong>檢查結果 / Result:</strong>
+        <label class="choice-label"><input type="radio" name="med_hiv_res" value="Positive" data-field="med_hiv_res"> 陽性 Positive</label>
+        <label class="choice-label"><input type="radio" name="med_hiv_res" value="Negative" data-field="med_hiv_res"> 陰性 Negative</label>
+      </div>
+
+      <div class="field-row" style="align-items:flex-start;">
+        <span class="field-label">5、住院狀況？ / Hospitalization status:</span>
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+          <div class="field-group">
+            <label class="choice-label"><input type="radio" name="hosp_status" value="No" data-field="hosp_status"> 否 No (</label>
+            <label class="choice-label"><input type="checkbox" data-field="hosp_no_care"> 無就醫 No care</label>
+            <label class="choice-label"><input type="checkbox" data-field="hosp_outpatient"> 門診 Outpatient only)</label>
+          </div>
+          <div>
+            <label class="choice-label"><input type="radio" name="hosp_status" value="Yes" data-field="hosp_status"> 是 Yes</label>
+            <div class="indent-box">
+              <div class="field-group">
+                <span>A. 入院日期 / Admission:</span>
+                <input type="text" class="w-xs" data-field="hosp_adm_y"> 年(Y) /
+                <input type="text" class="w-xs" data-field="hosp_adm_m"> 月(M) /
+                <input type="text" class="w-xs" data-field="hosp_adm_d"> 日(D)
+                <span style="margin-left:10px;">出院日期 / Discharge:</span>
+                <input type="text" class="w-xs" data-field="hosp_dis_y"> 年(Y) /
+                <input type="text" class="w-xs" data-field="hosp_dis_m"> 月(M) /
+                <input type="text" class="w-xs" data-field="hosp_dis_d"> 日(D)
+              </div>
+              <div class="field-group">
+                <span>B. 住院病房 / Ward type:</span>
+                <label class="choice-label"><input type="checkbox" data-field="ward_general"> 普通病房 General</label>
+                <label class="choice-label"><input type="checkbox" data-field="ward_icu"> 加護病房 ICU</label>
+                <label class="choice-label"><input type="checkbox" data-field="ward_neg"> 負壓隔離病房 Negative pressure</label>
+                <label class="choice-label"><input type="checkbox" data-field="ward_resp"> 呼吸道隔離病房 Respiratory</label>
+                <label class="choice-label"><input type="checkbox" data-field="ward_enteric"> 腸道隔離病房 Enteric</label>
+                <label class="choice-label"><input type="checkbox" data-field="ward_other"> 其他 / Other:</label>
+                <input type="text" class="w-sm" data-field="ward_other_spec">
+              </div>
+              <div class="field-group">
+                <span>C. 住院時狀況 / Condition:</span>
+                <label class="choice-label"><input type="checkbox" data-field="cond_intubated"> 插管 Intubated</label>
+                <label class="choice-label"><input type="checkbox" data-field="cond_gcs"> 意識不清，昏迷指數 / GCS:</label>
+                <input type="text" class="w-xs" data-field="cond_gcs_score">
+                <label class="choice-label"><input type="checkbox" data-field="cond_clear"> 意識清楚 Clear</label>
+                <label class="choice-label"><input type="checkbox" data-field="cond_support"> 維持治療 Supportive</label>
+                <label class="choice-label"><input type="checkbox" data-field="cond_obs"> 停藥觀察 Observation</label>
+                <label class="choice-label"><input type="checkbox" data-field="cond_other"> 其他 / Other:</label>
+                <input type="text" class="w-sm" data-field="cond_other_spec">
+              </div>
+              <div class="field-group">
+                <span>D. 併發症 / Complications:</span>
+                <label class="choice-label"><input type="radio" name="hosp_comp" value="No" data-field="hosp_comp"> 無 No</label>
+                <label class="choice-label"><input type="radio" name="hosp_comp" value="Yes" data-field="hosp_comp"> 有 / Yes:</label>
+                <input type="text" class="w-md" data-field="hosp_comp_spec">
+              </div>
+              <div class="field-group">
+                <span>E. 轉院 / Hospital transfer:</span>
+                <label class="choice-label"><input type="radio" name="hosp_xfer" value="No" data-field="hosp_xfer"> 否 No</label>
+                <label class="choice-label"><input type="radio" name="hosp_xfer" value="Yes" data-field="hosp_xfer"> 是，轉入醫院 / Yes, to:</label>
+                <input type="text" class="w-md" data-field="hosp_xfer_to">
+                <span>轉院日期 / Date:</span>
+                <input type="text" class="w-xs" data-field="hosp_xfer_y"> 年(Y) /
+                <input type="text" class="w-xs" data-field="hosp_xfer_m"> 月(M) /
+                <input type="text" class="w-xs" data-field="hosp_xfer_d"> 日(D)
+                <span>轉院原因 / Reason:</span>
+                <input type="text" class="w-md" data-field="hosp_xfer_reason">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">6、目前狀況？ / Current status:</span>
+        <label class="choice-label"><input type="checkbox" data-field="cur_alive"> 存活 Alive</label>
+        <div class="field-group">
+          <label class="choice-label"><input type="checkbox" data-field="cur_followup"> 追蹤中，持續追蹤多久 / Follow-up:</label>
+          <input type="text" class="w-sm" data-field="cur_followup_dur">
+        </div>
+        <label class="choice-label"><input type="checkbox" data-field="cur_ltfu"> 失去追蹤 Lost to follow-up</label>
+        <label class="choice-label"><input type="checkbox" data-field="cur_unable"> 無法追蹤 Unable to trace</label>
+        <div class="field-group">
+          <label class="choice-label"><input type="checkbox" data-field="cur_deceased"> 死亡，日期 / Deceased:</label>
+          <input type="text" class="w-xs" data-field="cur_dec_y"> 年(Y) /
+          <input type="text" class="w-xs" data-field="cur_dec_m"> 月(M) /
+          <input type="text" class="w-xs" data-field="cur_dec_d"> 日(D)
+        </div>
+        <div class="field-group">
+          <label class="choice-label"><input type="checkbox" data-field="cur_departed"> 離境，日期 / Departed:</label>
+          <input type="text" class="w-xs" data-field="cur_dep_y"> 年(Y) /
+          <input type="text" class="w-xs" data-field="cur_dep_m"> 月(M) /
+          <input type="text" class="w-xs" data-field="cur_dep_d"> 日(D)
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. TRAVEL HISTORY DURING INCUBATION PERIOD -->
+    <section id="sec-travel-inc" class="section-card">
+      <h2 class="section-title">✈️ 潛伏期旅遊史 / Travel History During Incubation Period</h2>
+
+      <div class="field-row">
+        <span class="field-label">國外 / International:</span>
+        <label class="choice-label"><input type="radio" name="tr_inc_intl" value="No" data-field="tr_inc_intl"> 無 No</label>
+        <label class="choice-label"><input type="radio" name="tr_inc_intl" value="Yes" data-field="tr_inc_intl"> 有(續填下表) / Yes:</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:16%;">日期 / Date</th>
+              <th style="width:16%;">國家 / Country</th>
+              <th style="width:20%;">地點 / Location</th>
+              <th class="center" style="width:14%;">同團人數<br>Group Size</th>
+              <th class="center" style="width:16%;">有症狀人數<br>Symptomatic</th>
+              <th style="width:18%;">發病日 / Onset Date</th>
+            </tr>
+          </thead>
+          <tbody id="trIncIntlBody"></tbody>
+        </table>
+      </div>
+
+      <div class="indent-box">
+        <div class="field-group">(一) 有無參加旅行團？ / Joined a tour group? <input type="text" class="w-sm" data-field="tr_inc_intl_tour"></div>
+        <div class="field-group">(二) 旅行社名稱 / Agency: <input type="text" class="w-md" data-field="tr_inc_intl_agency">，電話 / Phone: <input type="text" class="w-sm" data-field="tr_inc_intl_agency_tel"></div>
+        <div class="field-group">(三) 導遊姓名 / Tour guide: <input type="text" class="w-md" data-field="tr_inc_intl_guide">，電話 / Phone: <input type="text" class="w-sm" data-field="tr_inc_intl_guide_tel"></div>
+        <div class="field-group">
+          (四) 出國目的 / Purpose:
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_tour"> 旅遊 Tourism</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_biz"> 經商 Business</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_rel"> 探親 Visiting relatives</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_fw"> 外籍勞工 Foreign worker</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_relig"> 宗教活動 Religious</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_exch"> 交換學生 Exchange student</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inc_purp_other"> 其他 / Other:</label>
+          <input type="text" class="w-sm" data-field="tr_inc_purp_other_spec">
+        </div>
+      </div>
+
+      <div class="field-row" style="margin-top:16px;">
+        <span class="field-label">國內 / Domestic:</span>
+        <label class="choice-label"><input type="radio" name="tr_inc_dom" value="No" data-field="tr_inc_dom"> 無 No</label>
+        <label class="choice-label"><input type="radio" name="tr_inc_dom" value="Yes" data-field="tr_inc_dom"> 有(續填下表) / Yes:</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">日期 / Date</th>
+              <th style="width:18%;">縣市 / City</th>
+              <th style="width:20%;">地點 / Location</th>
+              <th style="width:20%;">場所名稱 / Venue</th>
+              <th style="width:20%;">備註 / Notes</th>
+            </tr>
+          </thead>
+          <tbody id="trIncDomBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 13. TRAVEL HISTORY DURING COMMUNICABLE PERIOD -->
+    <section id="sec-travel-inf" class="section-card">
+      <h2 class="section-title">🧳 可傳染期旅遊史 / Travel History During Communicable Period</h2>
+
+      <div class="field-row">
+        <span class="field-label">國外 / International:</span>
+        <label class="choice-label"><input type="radio" name="tr_inf_intl" value="No" data-field="tr_inf_intl"> 無 No</label>
+        <label class="choice-label"><input type="radio" name="tr_inf_intl" value="Yes" data-field="tr_inf_intl"> 有(續填下表) / Yes:</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:16%;">日期 / Date</th>
+              <th style="width:16%;">國家 / Country</th>
+              <th style="width:20%;">地點 / Location</th>
+              <th class="center" style="width:14%;">同團人數<br>Group Size</th>
+              <th class="center" style="width:16%;">有症狀人數<br>Symptomatic</th>
+              <th style="width:18%;">發病日 / Onset Date</th>
+            </tr>
+          </thead>
+          <tbody id="trInfIntlBody"></tbody>
+        </table>
+      </div>
+
+      <div class="indent-box">
+        <div class="field-group">(一) 有無參加旅行團？ / Joined a tour group? <input type="text" class="w-sm" data-field="tr_inf_intl_tour"></div>
+        <div class="field-group">(二) 旅行社名稱 / Agency: <input type="text" class="w-md" data-field="tr_inf_intl_agency">，電話 / Phone: <input type="text" class="w-sm" data-field="tr_inf_intl_agency_tel"></div>
+        <div class="field-group">(三) 導遊姓名 / Tour guide: <input type="text" class="w-md" data-field="tr_inf_intl_guide">，電話 / Phone: <input type="text" class="w-sm" data-field="tr_inf_intl_guide_tel"></div>
+        <div class="field-group">
+          (四) 出國目的 / Purpose:
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_tour"> 旅遊 Tourism</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_biz"> 經商 Business</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_rel"> 探親 Visiting relatives</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_fw"> 外籍勞工 Foreign worker</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_relig"> 宗教活動 Religious</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_exch"> 交換學生 Exchange student</label>
+          <label class="choice-label"><input type="checkbox" data-field="tr_inf_purp_other"> 其他 / Other:</label>
+          <input type="text" class="w-sm" data-field="tr_inf_purp_other_spec">
+        </div>
+      </div>
+
+      <div class="field-row" style="margin-top:16px;">
+        <span class="field-label">國內 / Domestic:</span>
+        <label class="choice-label"><input type="radio" name="tr_inf_dom" value="No" data-field="tr_inf_dom"> 無 No</label>
+        <label class="choice-label"><input type="radio" name="tr_inf_dom" value="Yes" data-field="tr_inf_dom"> 有(續填下表) / Yes:</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">日期 / Date</th>
+              <th style="width:18%;">縣市 / City</th>
+              <th style="width:20%;">地點 / Location</th>
+              <th style="width:20%;">場所名稱 / Venue</th>
+              <th style="width:20%;">備註 / Notes</th>
+            </tr>
+          </thead>
+          <tbody id="trInfDomBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 14. CLUSTER HISTORY -->
+    <section id="sec-cluster" class="section-card">
+      <h2 class="section-title">👥 群聚史 / Cluster History</h2>
+
+      <div class="field-row" style="flex-direction:column;align-items:flex-start;">
+        <span class="field-label">個案潛伏期內 / During incubation period:</span>
+        <div class="field-group">
+          <span>同住接觸者 / Household contacts:</span> <input type="text" class="w-xs" data-field="cl_inc_hh"> 人
+          <span>(其中有疑似症狀人數 / Symptomatic:</span> <input type="text" class="w-xs" data-field="cl_inc_hh_sym"> 人)
+        </div>
+        <div class="field-group">
+          <span>非同住接觸者(同事、同學) / Non-household contacts:</span> <input type="text" class="w-xs" data-field="cl_inc_nonhh"> 人
+          <span>(其中有疑似症狀 / Symptomatic:</span> <input type="text" class="w-xs" data-field="cl_inc_nonhh_sym"> 人)
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">接觸日期 / Date</th>
+              <th style="width:34%;">單位、地點(或與個案關係) / Unit & Location</th>
+              <th class="center" style="width:16%;">應追蹤人數<br>To Follow Up</th>
+              <th class="center" style="width:14%;">有症狀人數<br>Symptomatic</th>
+              <th style="width:18%;">開始有症狀日期<br>Onset Date</th>
+            </tr>
+          </thead>
+          <tbody id="clIncBody"></tbody>
+        </table>
+      </div>
+
+      <div class="field-row" style="flex-direction:column;align-items:flex-start;margin-top:16px;">
+        <span class="field-label">個案可傳染期內 / During communicable period:</span>
+        <div class="field-group">
+          <span>同住接觸者 / Household contacts:</span> <input type="text" class="w-xs" data-field="cl_inf_hh"> 人
+          <span>(其中有疑似症狀人數 / Symptomatic:</span> <input type="text" class="w-xs" data-field="cl_inf_hh_sym"> 人)
+        </div>
+        <div class="field-group">
+          <span>非同住接觸者(同事、同學) / Non-household contacts:</span> <input type="text" class="w-xs" data-field="cl_inf_nonhh"> 人
+          <span>(其中有疑似症狀 / Symptomatic:</span> <input type="text" class="w-xs" data-field="cl_inf_nonhh_sym"> 人)
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">接觸日期 / Date</th>
+              <th style="width:34%;">單位、地點(或與個案關係) / Unit & Location</th>
+              <th class="center" style="width:16%;">應追蹤人數<br>To Follow Up</th>
+              <th class="center" style="width:14%;">有症狀人數<br>Symptomatic</th>
+              <th style="width:18%;">開始有症狀日期<br>Onset Date</th>
+            </tr>
+          </thead>
+          <tbody id="clInfBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 15. DISINFECTION MEASURES -->
+    <section id="sec-disinfection" class="section-card">
+      <h2 class="section-title">🧴 消毒情形 / Disinfection Measures</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">標的 / Target or Area</th>
+              <th class="center" style="width:16%;">消毒數量 / Quantity</th>
+              <th style="width:14%;">單位 / Unit</th>
+              <th style="width:22%;">藥劑名稱 / Disinfectant</th>
+              <th style="width:20%;">用量 / Dosage</th>
+            </tr>
+          </thead>
+          <tbody id="disinfectBody"></tbody>
+        </table>
+      </div>
+
+      <div class="field-row" style="flex-direction:column;align-items:flex-start;margin-top:14px;">
+        <span class="field-label">與可能感染源或相關接觸活動 / Possible source of infection or related contact activities:</span>
+        <textarea class="form-textarea" data-field="possible_source_notes"></textarea>
+      </div>
+    </section>
+
+  </form>
+</main>
+
+<!-- Confirmation Modal -->
+<div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle">確認操作 / Confirm Action</h3>
+    <p id="modalDescription">確定要執行此操作嗎？ / Are you sure?</p>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="btnModalCancel">取消 / Cancel</button>
+      <button type="button" class="btn btn-submit" id="btnModalConfirm">確認 / Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // =========================================================================
+  // CONFIGURATION: Paste your Google Apps Script Web App URL here when ready
+  // =========================================================================
+  const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbydG8S3Sm8JiobhenucTJ9DII-Fzt9sH1ePkxFJTl07BmCCJr4RRI_O5raNIQPOUElI/exec";
+
+  const STORAGE_KEY = "enteric_investigation_form_draft_v1";
+  const form = document.getElementById("investigationForm");
+  const statusBanner = document.getElementById("statusBanner");
+  const statusMessage = document.getElementById("statusMessage");
+  const modalBackdrop = document.getElementById("confirmModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalDescription = document.getElementById("modalDescription");
+  const btnModalCancel = document.getElementById("btnModalCancel");
+  const btnModalConfirm = document.getElementById("btnModalConfirm");
+
+  let pendingModalCallback = null;
+  let fontLarge = false;
+  let dietRowCount = 0;
+
+  // Build Dietary History Row
+  function createDietRow(index) {
+    const tr = document.createElement("tr");
+    tr.dataset.dietRow = index;
+    tr.innerHTML = `
+      <td><input type="text" class="w-sm" data-field="diet_${index}_dt"></td>
+      <td>
+        <div class="td-choices">
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_meal_bf"> 早 Breakfast</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_meal_lu"> 中 Lunch</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_meal_dn"> 晚 Dinner</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_meal_ot"> 其他 Other</label>
+        </div>
+      </td>
+      <td>
+        <div class="td-choices">
+          <label class="choice-label"><input type="radio" name="diet_${index}_risk" value="Yes" data-field="diet_${index}_risk"> 是 Yes</label>
+          <label class="choice-label"><input type="radio" name="diet_${index}_risk" value="No" data-field="diet_${index}_risk"> 否 No</label>
+        </div>
+      </td>
+      <td>
+        <div class="td-choices">
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_rest"> 餐廳、飯店 Restaurant</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_banq"> 婚喪喜慶、廟會或大型聚餐 Banquet</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_sch"> 學校營養午餐 School lunch</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_bento"> 外賣便當 Bento</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_street"> 小吃(路邊)攤 Street food</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_cvs"> 便利商店 CVS</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_home"> 在家用餐 Home</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_ven_other"> 其他 Other:</label>
+          <input type="text" class="w-sm" data-field="diet_${index}_ven_other_spec">
+        </div>
+      </td>
+      <td><input type="text" class="w-full" data-field="diet_${index}_supplier"></td>
+      <td>
+        <div class="td-choices">
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_salad"> 生菜、沙拉 Raw veg / salad</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_poultry"> 禽肉(雞、鴨、鵝) Poultry</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_egg"> 生蛋/未熟蛋 Raw/undercooked egg</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_meat"> 畜肉(豬、牛、羊) Livestock meat</label>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_meat_oth"> 其他動物肉類 Other meat:</label>
+            <input type="text" class="w-sm" data-field="diet_${index}_food_meat_oth_spec">
+          </div>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_water"> 生水 Unboiled water</label>
+          <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_seafood"> 海鮮(生魚片、生蝦、生蠔、貝類、卵) Seafood</label>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_sf_oth"> 其他海鮮 Other seafood:</label>
+            <input type="text" class="w-sm" data-field="diet_${index}_food_sf_oth_spec">
+          </div>
+          <div class="field-group">
+            <label class="choice-label"><input type="checkbox" data-field="diet_${index}_food_oth"> 其他 Other:</label>
+            <input type="text" class="w-sm" data-field="diet_${index}_food_oth_spec">
+          </div>
+        </div>
+      </td>
+    `;
+    return tr;
+  }
+
+  function initDynamicTables() {
+    const dietBody = document.getElementById("dietTableBody");
+    for (let i = 1; i <= 4; i++) {
+      dietBody.appendChild(createDietRow(i));
+      dietRowCount = i;
+    }
+
+    const riskItems = [
+      ["risk_endemic", "接觸來自疾病流行地區的人士（如外籍人士、外籍看護或近期歸國人士）<br><small style='color:#5C6B73;'>Contact with individuals from endemic areas</small>"],
+      ["risk_farm", "農場工作或曾處理動物排泄物<br><small style='color:#5C6B73;'>Farm work or handling animal waste</small>"],
+      ["risk_oral_anal", "口對肛門接觸或肛交性行為<br><small style='color:#5C6B73;'>Oral-anal contact or anal intercourse</small>"],
+      ["risk_iv_drug", "靜脈毒癮者<br><small style='color:#5C6B73;'>Intravenous (IV) drug user</small>"],
+      ["risk_needles", "共用針具<br><small style='color:#5C6B73;'>Sharing needles/syringes</small>"],
+      ["risk_transfusion", "輸血<br><small style='color:#5C6B73;'>Blood transfusion</small>"],
+      ["risk_blood_60d", "發病前60天捐血<br><small style='color:#5C6B73;'>Donated blood within 60 days prior to onset</small>"],
+      ["risk_water_act", "其他可能感染的行為（如：游泳、戲水、涉水等）<br><small style='color:#5C6B73;'>Swimming, playing in water, wading, etc.</small>"],
+      ["risk_sex_party", "參加有性行為的聚會或派對(如：home party)<br><small style='color:#5C6B73;'>Attended gatherings/parties involving sexual activity</small>"]
+    ];
+    const riskBody = document.getElementById("riskTableBody");
+    riskItems.forEach(([key, label]) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${label}</td>
+        <td class="center"><input type="radio" name="${key}" value="Yes" data-field="${key}"></td>
+        <td class="center"><input type="radio" name="${key}" value="No" data-field="${key}"></td>
+        <td><input type="text" class="w-sm" data-field="${key}_date"></td>
+        <td><input type="text" class="w-sm" data-field="${key}_person"></td>
+        <td><input type="text" class="w-sm" data-field="${key}_loc"></td>
+        <td><input type="text" class="w-full" data-field="${key}_desc"></td>
+      `;
+      riskBody.appendChild(tr);
+    });
+
+    function fillIntlTravel(tbodyId, prefix) {
+      const tbody = document.getElementById(tbodyId);
+      for (let r = 1; r <= 3; r++) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_date"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_country"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_loc"></td>
+          <td class="center"><input type="text" class="w-xs" data-field="${prefix}_r${r}_size"></td>
+          <td class="center"><input type="text" class="w-xs" data-field="${prefix}_r${r}_sym"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_onset"></td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function fillDomTravel(tbodyId, prefix) {
+      const tbody = document.getElementById(tbodyId);
+      for (let r = 1; r <= 4; r++) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input type="text" class="w-xs" data-field="${prefix}_r${r}_d1"> ~ <input type="text" class="w-xs" data-field="${prefix}_r${r}_d2"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_city"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_loc"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_venue"></td>
+          <td><input type="text" class="w-full" data-field="${prefix}_r${r}_notes"></td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    fillIntlTravel("trIncIntlBody", "tr_inc_intl");
+    fillDomTravel("trIncDomBody", "tr_inc_dom");
+    fillIntlTravel("trInfIntlBody", "tr_inf_intl");
+    fillDomTravel("trInfDomBody", "tr_inf_dom");
+
+    function fillClusterTable(tbodyId, prefix) {
+      const tbody = document.getElementById(tbodyId);
+      for (let r = 1; r <= 2; r++) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_date"></td>
+          <td><input type="text" class="w-full" data-field="${prefix}_r${r}_unit"></td>
+          <td class="center"><input type="text" class="w-xs" data-field="${prefix}_r${r}_fu"></td>
+          <td class="center"><input type="text" class="w-xs" data-field="${prefix}_r${r}_sym"></td>
+          <td><input type="text" class="w-sm" data-field="${prefix}_r${r}_onset"></td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    fillClusterTable("clIncBody", "cl_inc_tbl");
+    fillClusterTable("clInfBody", "cl_inf_tbl");
+
+    const disBody = document.getElementById("disinfectBody");
+    for (let r = 1; r <= 2; r++) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" class="w-full" data-field="dis_r${r}_target"></td>
+        <td class="center"><input type="text" class="w-xs" data-field="dis_r${r}_qty"></td>
+        <td><input type="text" class="w-xs" data-field="dis_r${r}_unit"></td>
+        <td><input type="text" class="w-sm" data-field="dis_r${r}_agent"></td>
+        <td><input type="text" class="w-sm" data-field="dis_r${r}_dosage"></td>
+      `;
+      disBody.appendChild(tr);
+    }
+  }
+
+  function showStatus(msg, type = "info") {
+    statusBanner.className = `status-banner show status-${type}`;
+    statusMessage.textContent = msg;
+  }
+
+  document.getElementById("btnDismissStatus").addEventListener("click", () => {
+    statusBanner.classList.remove("show");
+  });
+
+  function openConfirmModal(title, desc, onConfirm) {
+    modalTitle.textContent = title;
+    modalDescription.textContent = desc;
+    pendingModalCallback = onConfirm;
+    modalBackdrop.classList.add("show");
+  }
+
+  function closeConfirmModal() {
+    modalBackdrop.classList.remove("show");
+    pendingModalCallback = null;
+  }
+
+  btnModalCancel.addEventListener("click", closeConfirmModal);
+  modalBackdrop.addEventListener("click", (e) => {
+    if (e.target === modalBackdrop) closeConfirmModal();
+  });
+  btnModalConfirm.addEventListener("click", () => {
+    const fn = pendingModalCallback;
+    closeConfirmModal();
+    if (typeof fn === "function") fn();
+  });
+
+  function collectFormData() {
+    const data = {
+      _meta: {
+        exportedAt: new Date().toISOString(),
+        dietRowCount: dietRowCount
+      },
+      fields: {}
+    };
+
+    const inputs = form.querySelectorAll("[data-field]");
+    inputs.forEach(el => {
+      const key = el.getAttribute("data-field");
+      if (el.type === "checkbox") {
+        data.fields[key] = el.checked;
+      } else if (el.type === "radio") {
+        if (el.checked) {
+          data.fields[key] = el.value;
+        } else if (!(key in data.fields)) {
+          data.fields[key] = "";
+        }
+      } else {
+        data.fields[key] = el.value;
+      }
+    });
+    return data;
+  }
+
+  function applyFormData(data) {
+    if (!data || !data.fields) return;
+
+    const targetDietRows = (data._meta && data._meta.dietRowCount) ? data._meta.dietRowCount : 4;
+    const dietBody = document.getElementById("dietTableBody");
+    while (dietRowCount < targetDietRows) {
+      dietRowCount++;
+      dietBody.appendChild(createDietRow(dietRowCount));
+    }
+
+    const inputs = form.querySelectorAll("[data-field]");
+    inputs.forEach(el => {
+      const key = el.getAttribute("data-field");
+      if (!(key in data.fields)) return;
+      const val = data.fields[key];
+
+      if (el.type === "checkbox") {
+        el.checked = Boolean(val);
+      } else if (el.type === "radio") {
+        el.checked = (el.value === val);
+      } else {
+        el.value = val ?? "";
+      }
+    });
+  }
+
+  function saveDraft(silent = false) {
+    try {
+      const payload = collectFormData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      if (!silent) {
+        showStatus("草稿已暫存於此瀏覽器。 / Draft saved locally in this browser.", "success");
+      }
+    } catch (err) {
+      if (!silent) {
+        showStatus("無法儲存草稿 / Unable to save draft: " + err.message, "warn");
+      }
+    }
+  }
+
+  function loadDraft(silent = false) {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        if (!silent) showStatus("找不到已暫存的草稿。 / No saved draft found in this browser.", "warn");
+        return false;
+      }
+      const parsed = JSON.parse(raw);
+      applyFormData(parsed);
+      if (!silent) {
+        showStatus("已載入瀏覽器暫存草稿。 / Draft loaded from browser storage.", "success");
+      }
+      return true;
+    } catch (err) {
+      if (!silent) {
+        showStatus("載入草稿失敗 / Failed to load draft: " + err.message, "warn");
+      }
+      return false;
+    }
+  }
+
+  function clearFormFields() {
+    form.reset();
+    showStatus("已清除所有表單欄位。 / All form fields have been cleared.", "info");
+  }
+
+  document.getElementById("btnSaveDraft").addEventListener("click", () => saveDraft(false));
+  document.getElementById("btnLoadDraft").addEventListener("click", () => loadDraft(false));
+
+  document.getElementById("btnClearForm").addEventListener("click", () => {
+    openConfirmModal(
+      "清除所有表單內容？ / Clear All Form Inputs?",
+      "這將會清除畫面上已填寫的內容。除非您重新覆蓋儲存，否則本機暫存的草稿仍會保留。 / This will clear all entered values on the form. Your locally saved draft will remain unless you overwrite it.",
+      clearFormFields
+    );
+  });
+
+  document.getElementById("btnPrintPdf").addEventListener("click", () => {
+    window.print();
+  });
+
+  const btnFontToggle = document.getElementById("btnFontToggle");
+  btnFontToggle.addEventListener("click", () => {
+    fontLarge = !fontLarge;
+    document.documentElement.style.setProperty("--font-scale", fontLarge ? "1.16" : "1");
+    btnFontToggle.textContent = fontLarge ? "🔤 字體 / Font: 放大" : "🔤 字體 / Font: 一般";
+    showStatus(
+      fontLarge
+        ? "已切換為較大友善字體。 / Switched to larger font size."
+        : "已切換為一般字體。 / Switched to normal font size.",
+      "info"
+    );
+  });
+
+  document.getElementById("btnAddDietRow").addEventListener("click", () => {
+    dietRowCount++;
+    document.getElementById("dietTableBody").appendChild(createDietRow(dietRowCount));
+    showStatus(`已新增飲食紀錄列 #${dietRowCount} / Added Dietary History Row #${dietRowCount}.`, "info");
+  });
+
+  // Cloud Submit Handler (Google Apps Script Web App Endpoint)
+  const btnSubmitForm = document.getElementById("btnSubmitForm");
+  btnSubmitForm.addEventListener("click", async () => {
+    if (!APPS_SCRIPT_WEB_APP_URL || APPS_SCRIPT_WEB_APP_URL.trim() === "") {
+      showStatus(
+        "尚未設定雲端接收端點，請於程式內填入 APPS_SCRIPT_WEB_APP_URL，或先使用暫存草稿／列印 PDF。 / Cloud endpoint not configured yet.",
+        "warn"
+      );
+      return;
+    }
+
+    openConfirmModal(
+      "確定送出疫調單？ / Submit Investigation Form?",
+      "送出後，您的填寫資料將傳送至雲端接收端點，且本機瀏覽器草稿會自動清除以保護隱私。 / Once submitted, your responses will be sent securely and your local draft will be cleared.",
+      async () => {
+        btnSubmitForm.disabled = true;
+        const originalText = btnSubmitForm.textContent;
+        btnSubmitForm.textContent = "⏳ 送出中... / Submitting...";
+        try {
+          const payload = collectFormData();
+          await fetch(APPS_SCRIPT_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          localStorage.removeItem(STORAGE_KEY);
+          showStatus("表單已送出，本機草稿已自動清除。 / Form submitted and local draft cleared.", "success");
+        } catch (err) {
+          showStatus("送出失敗 / Submission error: " + err.message + "（草稿仍保留於本機 / Draft preserved locally）", "warn");
+        } finally {
+          btnSubmitForm.disabled = false;
+          btnSubmitForm.textContent = originalText;
+        }
+      }
+    );
+  });
+
+  // Auto-save draft gently on input changes
+  let autoSaveTimer = null;
+  form.addEventListener("input", () => {
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(() => saveDraft(true), 800);
+  });
+  form.addEventListener("change", () => {
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(() => saveDraft(true), 400);
+  });
+
+  // Initialize tables and restore draft if present
+  initDynamicTables();
+  if (localStorage.getItem(STORAGE_KEY)) {
+    loadDraft(true);
+    showStatus("已自動還原上次暫存的草稿。 / Restored previously saved local draft.", "info");
+  }
+})();
+</script>
+</body>
+</html>
